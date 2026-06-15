@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallet Pro — Features</title>
+  <link href="https://db.onlinewebfonts.com/c/04e6981992c0e2e7642af2074ebe3901?family=Helvetica+Now+Display+Bold" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    :root {
+      --font-heading: 'Helvetica Now Display Bold', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --color-text: #192837;
+      --color-accent: #7342E2;
+      --color-login-bg: #F2F2EE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      color: #192837;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: #F2F2EE;
+    }
+    .font-heading { font-family: var(--font-heading); }
+
+    /* Canvas Trail */
+    #trailCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Grid BG */
+    .features-grid-bg {
+      position: absolute;
+      top: 300px;
+      left: 0;
+      right: 0;
+      height: 400px;
+      background:
+        linear-gradient(to right, rgba(25,40,55,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(25,40,55,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 70%, transparent 110%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 70%, transparent 110%);
+      pointer-events: none;
+    }
+
+    /* Pill badge */
+    .intro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(115,66,226,0.10);
+      border: 1px solid rgba(115,66,226,0.20);
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(115,66,226,1);
+    }
+
+    /* Typewriter */
+    .tw-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-height: 1.3em;
+    }
+    .tw-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: #7342E2;
+      border-radius: 2px;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blink 0.9s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Shine Border Card */
+    .shine-card {
+      position: relative;
+      border-radius: 20px;
+      background: #ffffff;
+      padding: 3px;
+    }
+    .shine-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 2px;
+      background: conic-gradient(from 0deg, #7342E2, transparent 30%, transparent 70%, #7342E2);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: shineRotate 6s linear infinite;
+    }
+    @keyframes shineRotate {
+      to { transform: rotate(360deg); }
+    }
+    .shine-card-inner {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    /* Feature Grid Cards */
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid rgba(25,40,55,0.08);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(25,40,55,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(115,66,226,0.10);
+      border-color: rgba(115,66,226,0.25);
+    }
+    .feature-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(115,66,226,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    /* Reveal animations */
+    .feat-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    /* ===== Orbital Timeline ===== */
+    .orbital-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .orbital-container {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      height: 700px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (max-width: 768px) {
+      .orbital-container { height: 500px; }
+    }
+    .orbital-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(25,40,55,0.06);
+      pointer-events: none;
+    }
+    .orbital-ring-1 { width: 420px; height: 420px; }
+    .orbital-ring-2 { width: 320px; height: 320px; border-style: dashed; border-color: rgba(115,66,226,0.08); }
+    .orbital-ring-3 { width: 520px; height: 520px; }
+    @media (max-width: 768px) {
+      .orbital-ring-1 { width: 300px; height: 300px; }
+      .orbital-ring-2 { width: 220px; height: 220px; }
+      .orbital-ring-3 { width: 380px; height: 380px; }
+    }
+
+    /* Center orb */
+    .orbital-center {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7342E2, #5B2FCC);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      box-shadow: 0 0 40px rgba(115,66,226,0.25), 0 0 80px rgba(115,66,226,0.10);
+    }
+    .orbital-center-inner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+    }
+    .orbital-center-pulse {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(115,66,226,0.15);
+      animation: centerPulse 3s ease-in-out infinite;
+    }
+    .orbital-center-pulse-1 { width: 96px; height: 96px; }
+    .orbital-center-pulse-2 { width: 120px; height: 120px; animation-delay: 0.6s; }
+    .orbital-center-pulse-3 { width: 148px; height: 148px; animation-delay: 1.2s; }
+    @keyframes centerPulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0.15; transform: scale(1.08); }
+    }
+
+    /* Orbiting nodes */
+    .orbit-node {
+      position: absolute;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), opacity 0.4s ease;
+      z-index: 5;
+    }
+    .orbit-node-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(25,40,55,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.35s cubic-bezier(0.23,1,0.32,1);
+      box-shadow: 0 4px 16px rgba(25,40,55,0.06);
+    }
+    .orbit-node:hover .orbit-node-dot {
+      border-color: #7342E2;
+      box-shadow: 0 4px 24px rgba(115,66,226,0.18);
+      transform: scale(1.12);
+    }
+    .orbit-node.active .orbit-node-dot {
+      background: #7342E2;
+      border-color: #7342E2;
+      box-shadow: 0 6px 32px rgba(115,66,226,0.30);
+      transform: scale(1.3);
+    }
+    .orbit-node.active .orbit-node-dot svg {
+      stroke: #ffffff;
+    }
+    .orbit-node.related .orbit-node-dot {
+      border-color: #7342E2;
+      background: rgba(115,66,226,0.08);
+      animation: relatedPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes relatedPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(115,66,226,0.15); }
+      50% { box-shadow: 0 0 0 8px rgba(115,66,226,0); }
+    }
+    .orbit-node-label {
+      position: absolute;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(25,40,55,0.55);
+      transition: all 0.3s ease;
+    }
+    .orbit-node.active .orbit-node-label {
+      color: #7342E2;
+      font-weight: 700;
+    }
+    .orbit-node.related .orbit-node-label {
+      color: #7342E2;
+    }
+
+    /* Expanded card */
+    .orbit-card {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      width: 260px;
+      background: #ffffff;
+      border: 1px solid rgba(25,40,55,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 40px rgba(25,40,55,0.10);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.23,1,0.32,1);
+      z-index: 200;
+    }
+    .orbit-node.active .orbit-card {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .orbit-card::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-left: 1px solid rgba(25,40,55,0.08);
+      border-top: 1px solid rgba(25,40,55,0.08);
+    }
+    .orbit-card-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(115,66,226,0.08);
+      color: #7342E2;
+    }
+    .orbit-card-badge.completed {
+      background: #192837;
+      color: #ffffff;
+    }
+    .orbit-card-badge.in-progress {
+      background: rgba(115,66,226,0.12);
+      color: #7342E2;
+    }
+    .orbit-card-badge.pending {
+      background: rgba(25,40,55,0.06);
+      color: rgba(25,40,55,0.5);
+    }
+    .orbit-card-energy {
+      width: 100%;
+      height: 4px;
+      background: rgba(25,40,55,0.06);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .orbit-card-energy-bar {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #7342E2, #9B6FE8);
+      transition: width 0.6s ease;
+    }
+
+    /* Glow behind active node */
+    .orbit-glow {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(115,66,226,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .orbit-node.active .orbit-glow {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas Trail Effect -->
+  <canvas id="trailCanvas"></canvas>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="max-w-7xl mx-auto relative z-10 px-5 sm:px-8 py-4 sm:py-5">
+    <div class="flex justify-between items-center">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <svg width="32" height="32" viewBox="0 0 256 256" fill="#7342E2" class="inline-block">
+          <path d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z"/>
+        </svg>
+        <span class="font-heading text-lg text-[#192837] font-bold tracking-tight">Wallet Pro</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex gap-8">
+        <a href="features.html" class="text-sm font-medium text-[#192837] opacity-100 hover:opacity-70 transition-opacity duration-200">Features</a>
+        <a href="#" class="text-sm font-medium text-[#192837]/60 hover:opacity-70 transition-opacity duration-200">Cards</a>
+        <a href="#" class="text-sm font-medium text-[#192837]/60 hover:opacity-70 transition-opacity duration-200">Investments</a>
+        <a href="index.html#securitySection" class="text-sm font-medium text-[#192837]/60 hover:opacity-70 transition-opacity duration-200">Security</a>
+        <a href="#" class="text-sm font-medium text-[#192837]/60 hover:opacity-70 transition-opacity duration-200">Support</a>
+      </div>
+
+      <!-- Desktop Buttons -->
+      <div class="hidden md:flex gap-3">
+        <button class="bg-[#7342E2] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:shadow-lg active:scale-95 transition-all">Download App</button>
+        <button class="bg-[#192837]/5 text-[#192837] text-sm font-semibold px-5 py-2.5 rounded-full border border-[#192837]/10 hover:shadow-lg active:scale-95 transition-all">Web Portal</button>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="menuToggle" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-[#192837]/5 transition-colors">
+        <svg id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <div id="menuBackdrop" class="fixed inset-0 z-40 bg-[#192837]/50 backdrop-blur-sm opacity-0 pointer-events-none transition-none"></div>
+  <div id="menuSheet" class="fixed top-0 right-0 z-50 w-[min(88vw,360px)] h-dvh bg-[#CFC8C5] shadow-[-12px_0_48px_rgba(25,40,55,0.18)] translate-x-full">
+    <div class="flex items-center justify-between px-6 py-5">
+      <a href="index.html">
+        <svg width="28" height="28" viewBox="0 0 256 256" fill="#192837"><path d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z"/></svg>
+      </a>
+      <button id="menuClose" class="w-10 h-10 rounded-full bg-[#192837]/10 flex items-center justify-center active:scale-90 transition-transform">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2.5" stroke-linecap="round">
+          <line x1="4" y1="4" x2="20" y2="20" />
+          <line x1="20" y1="4" x2="4" y2="20" />
+        </svg>
+      </button>
+    </div>
+    <div class="h-px bg-[#192837]/12 mx-6 my-4"></div>
+    <div class="flex flex-col gap-1 px-4">
+      <a href="features.html" class="text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors text-[#7342E2] font-semibold">Features</a>
+      <a href="#" class="text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Cards</a>
+      <a href="#" class="text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Investments</a>
+      <a href="index.html#securitySection" class="text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Security</a>
+      <a href="#" class="text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Support</a>
+    </div>
+    <div class="h-px bg-[#192837]/12 mx-6 my-4"></div>
+    <div class="flex flex-col gap-3 px-6">
+      <button class="w-full bg-[#7342E2] text-white text-sm font-semibold py-3 rounded-full hover:shadow-lg active:scale-95 transition-all">Download App</button>
+      <button class="w-full bg-[#F2F2EE] text-[#192837] text-sm font-semibold py-3 rounded-full hover:shadow-lg active:scale-95 transition-all">Web Portal</button>
+    </div>
+  </div>
+
+  <!-- ========== FEATURES HERO ========== -->
+  <section class="relative z-10 overflow-hidden">
+    <div class="features-grid-bg"></div>
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 md:pt-24 pb-16 text-center">
+
+      <!-- Intro Pill -->
+      <div class="feat-reveal mb-8">
+        <div class="intro-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke-linejoin="round"/></svg>
+          Everything you need, nothing you don't
+        </div>
+      </div>
+
+      <!-- Heading with Typewriter -->
+      <h1 class="feat-reveal font-heading text-[clamp(2rem,6vw,4.2rem)] leading-[1.08] tracking-tight text-[#192837] mb-2">
+        Your complete platform for
+      </h1>
+      <div class="feat-reveal mb-6">
+        <div class="tw-container font-heading text-[clamp(2rem,6vw,4.2rem)] leading-[1.08] tracking-tight text-[#192837]">
+          <span id="twFeatureText" class="text-[#7342E2]"></span><span class="tw-cursor"></span>
+        </div>
+      </div>
+
+      <!-- Subtext -->
+      <p class="feat-reveal text-[clamp(0.9rem,2vw,1.05rem)] text-[#192837]/50 leading-relaxed max-w-lg mx-auto mb-10">
+        Powerful features designed to give you full control over your finances. From smart budgeting to AI-driven insights — all in one beautifully simple app.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="feat-reveal flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+        <a href="index.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#7342E2] text-white rounded-[14px] text-sm font-semibold shadow-[0_4px_20px_rgba(115,66,226,0.3)] hover:shadow-[0_8px_30px_rgba(115,66,226,0.4)] hover:-translate-y-0.5 transition-all">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Get Started Free
+        </a>
+        <a href="index.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#192837]/5 text-[#192837] rounded-[14px] text-sm font-semibold border border-[#192837]/10 hover:bg-[#192837]/8 hover:-translate-y-0.5 transition-all">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          See it in Action
+        </a>
+      </div>
+
+      <!-- Shine Border Feature Showcase -->
+      <div class="feat-reveal max-w-3xl mx-auto">
+        <div class="shine-card">
+          <div class="shine-card-inner">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+              <!-- Left: Phone mini mockup -->
+              <div class="flex-shrink-0 w-[180px] h-[340px] bg-[#0f1a26] rounded-[28px] border-[3px] border-[#192837]/10 relative overflow-hidden shadow-xl">
+                <div class="absolute top-3 left-1/2 -translate-x-1/2 w-14 h-2.5 bg-black rounded-full z-10"></div>
+                <div class="absolute inset-0 flex flex-col pt-10 pb-4 px-3">
+                  <p class="text-white/40 text-[8px] font-medium mb-2">Spending Overview</p>
+                  <div class="bg-gradient-to-br from-[#7342E2]/30 to-[#7342E2]/10 rounded-xl p-2.5 mb-2">
+                    <p class="text-white/50 text-[8px]">This Month</p>
+                    <p class="text-white text-sm font-bold">$3,284<span class="text-[8px] font-normal text-white/40">.50</span></p>
+                    <div class="flex items-center gap-1 mt-1">
+                      <span class="text-[7px] text-green-400 font-semibold bg-green-400/10 px-1.5 py-0.5 rounded-full">-12%</span>
+                      <span class="text-white/30 text-[7px]">vs last month</span>
+                    </div>
+                  </div>
+                  <!-- Mini chart bars -->
+                  <div class="flex items-end gap-1 h-12 mb-2">
+                    <div class="flex-1 bg-[#7342E2]/20 rounded-t" style="height:40%"></div>
+                    <div class="flex-1 bg-[#7342E2]/30 rounded-t" style="height:65%"></div>
+                    <div class="flex-1 bg-[#7342E2]/40 rounded-t" style="height:50%"></div>
+                    <div class="flex-1 bg-[#7342E2]/60 rounded-t" style="height:80%"></div>
+                    <div class="flex-1 bg-[#7342E2] rounded-t" style="height:95%"></div>
+                    <div class="flex-1 bg-[#7342E2]/30 rounded-t" style="height:45%"></div>
+                    <div class="flex-1 bg-[#7342E2]/20 rounded-t" style="height:30%"></div>
+                  </div>
+                  <!-- Categories -->
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between bg-white/5 rounded-lg px-2 py-1.5">
+                      <span class="text-white/50 text-[7px]">Food & Dining</span>
+                      <span class="text-white/70 text-[7px] font-semibold">$842</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white/5 rounded-lg px-2 py-1.5">
+                      <span class="text-white/50 text-[7px]">Transport</span>
+                      <span class="text-white/70 text-[7px] font-semibold">$356</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white/5 rounded-lg px-2 py-1.5">
+                      <span class="text-white/50 text-[7px]">Shopping</span>
+                      <span class="text-white/70 text-[7px] font-semibold">$1,204</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-16 h-1 bg-white/15 rounded-full"></div>
+              </div>
+
+              <!-- Right: Feature list -->
+              <div class="text-left">
+                <h3 class="text-[#192837] text-xl font-bold tracking-tight mb-2">AI-Powered Spending Insights</h3>
+                <p class="text-[#192837]/50 text-sm leading-relaxed mb-5">
+                  Our AI analyzes every transaction, categorizes spending, and surfaces patterns you'd never notice. Know exactly where your money goes — and how to save more.
+                </p>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-[#7342E2]/15 flex items-center justify-center flex-shrink-0">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <span class="text-[#192837]/60 text-sm">Auto-categorize every transaction</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-[#7342E2]/15 flex items-center justify-center flex-shrink-0">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <span class="text-[#192837]/60 text-sm">Monthly spending trends & forecasts</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-[#7342E2]/15 flex items-center justify-center flex-shrink-0">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <span class="text-[#192837]/60 text-sm">Smart alerts when you're overspending</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-6 h-6 rounded-full bg-[#7342E2]/15 flex items-center justify-center flex-shrink-0">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <span class="text-[#192837]/60 text-sm">Personalized savings recommendations</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FEATURE CARDS GRID ========== -->
+  <section class="relative z-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 pb-24 lg:pb-32">
+
+      <div class="text-center mb-14 feat-reveal">
+        <h2 class="font-heading text-[clamp(1.5rem,4vw,2.4rem)] leading-[1.1] tracking-tight text-[#192837]">
+          Everything in one place
+        </h2>
+        <p class="text-[#192837]/50 text-sm mt-3 max-w-md mx-auto">Each feature works independently, but together they're unstoppable.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Card 1: Smart Budgeting -->
+        <div class="feature-card feat-reveal">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20"/><path d="M9 21V9"/></svg>
+          </div>
+          <h3 class="text-[#192837] text-base font-bold tracking-tight">Smart Budgeting</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">Set spending limits by category and get real-time alerts before you go over. AI adjusts your budget as your habits evolve.</p>
+        </div>
+
+        <!-- Card 2: Instant Transfers -->
+        <div class="feature-card feat-reveal">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <h3 class="text-[#192837] text-base font-bold tracking-tight">Instant Transfers</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">Send money to anyone, anywhere — in seconds. Zero fees for domestic transfers, minimal fees internationally.</p>
+        </div>
+
+        <!-- Card 3: Savings Goals -->
+        <div class="feature-card feat-reveal">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2"/><circle cx="14" cy="11" r="1"/></svg>
+          </div>
+          <h3 class="text-[#192837] text-base font-bold tracking-tight">Savings Goals</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">Create custom savings goals and automate contributions. Watch your progress with visual milestones and celebration moments.</p>
+        </div>
+
+        <!-- Card 4: Card Management -->
+        <div class="feature-card feat-reveal">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3 class="text-[#192837] text-base font-bold tracking-tight">Virtual & Physical Cards</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">Create unlimited virtual cards for online shopping. Get a sleek physical card with Apple Pay & Google Pay support.</p>
+        </div>
+
+        <!-- Card 5: Investment Tracking -->
+        <div class="feature-card feat-reveal">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <h3 class="text-[#192837] text-base font-bold tracking-tight">Investment Tracking</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">Monitor stocks, crypto, and ETFs in real-time. Get portfolio insights and rebalancing suggestions powered by AI.</p>
+        </div>
+
+        <!-- Card 6: Security Suite -->
+        <div class="feature-card feat-reveal">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7V12C3 17.25 6.75 21.25 12 22C17.25 21.25 21 17.25 21 12V7L12 2Z"/><path d="M9 12L11 14L15 10"/></svg>
+          </div>
+          <h3 class="text-[#192837] text-base font-bold tracking-tight">Security Suite</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">Biometric auth, instant card freeze, real-time fraud alerts, and 256-bit AES encryption. Your money is fortress-level safe.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ORBITAL TIMELINE ========== -->
+  <section class="orbital-section relative z-10 py-20 lg:py-28">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-6 feat-reveal">
+        <h2 class="font-heading text-[clamp(1.5rem,4vw,2.4rem)] leading-[1.1] tracking-tight text-[#192837]">
+          Micro-Interactions & Contextual Mockups
+        </h2>
+      </div>
+
+      <!-- Intro paragraph -->
+      <div class="text-center mb-12 feat-reveal max-w-2xl mx-auto">
+        <p class="text-[#192837]/55 text-sm leading-relaxed">
+          Every major feature is paired with a corresponding contextual visual of the mobile app interface. Static text alone can't demonstrate how an app truly works — so each node below reveals the micro-interactions, animated transitions, and live UI mockups that bring the experience to life. Hover or click any node to explore how that feature feels in action.
+        </p>
+      </div>
+
+      <!-- Orbital Container -->
+      <div class="feat-reveal orbital-container" id="orbitalContainer">
+
+        <!-- Decorative rings -->
+        <div class="orbital-ring orbital-ring-1"></div>
+        <div class="orbital-ring orbital-ring-2"></div>
+        <div class="orbital-ring orbital-ring-3"></div>
+
+        <!-- Center orb -->
+        <div class="orbital-center">
+          <div class="orbital-center-pulse orbital-center-pulse-1"></div>
+          <div class="orbital-center-pulse orbital-center-pulse-2"></div>
+          <div class="orbital-center-pulse orbital-center-pulse-3"></div>
+          <div class="orbital-center-inner"></div>
+        </div>
+
+        <!-- Nodes injected by JS -->
+      </div>
+
+      <!-- Concluding paragraph -->
+      <div class="text-center mt-12 feat-reveal max-w-2xl mx-auto">
+        <p class="text-[#192837]/55 text-sm leading-relaxed">
+          This is what makes the application feel <strong class="text-[#192837]/80">tangible, real, and ready to use</strong> — before you even install it. Every tap, swipe, and transition has been designed to feel effortless. These aren't just features; they're moments crafted to make your financial journey intuitive and delightful.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // A. Canvas Trail Effect (adapted from hero-designali)
+    (function() {
+      const canvas = document.getElementById('trailCanvas');
+      const ctx = canvas.getContext('2d');
+      let running = true;
+      let frame = 0;
+      const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      const lines = [];
+      let hasMoved = false;
+
+      const E = {
+        friction: 0.5,
+        trails: 60,
+        size: 40,
+        dampening: 0.025,
+        tension: 0.99
+      };
+
+      // Oscillator for color cycling
+      const oscillator = {
+        phase: Math.random() * 2 * Math.PI,
+        offset: 265,
+        frequency: 0.002,
+        amplitude: 40,
+        update() {
+          this.phase += this.frequency;
+          return this.offset + Math.sin(this.phase) * this.amplitude;
+        }
+      };
+
+      function Node() { this.x = 0; this.y = 0; this.vy = 0; this.vx = 0; }
+
+      function TrailLine(spring) {
+        this.spring = spring + 0.1 * Math.random() - 0.05;
+        this.friction = E.friction + 0.01 * Math.random() - 0.005;
+        this.nodes = [];
+        for (let i = 0; i < E.size; i++) {
+          const n = new Node();
+          n.x = pos.x; n.y = pos.y;
+          this.nodes.push(n);
+        }
+      }
+      TrailLine.prototype.update = function() {
+        let spring = this.spring;
+        let t = this.nodes[0];
+        t.vx += (pos.x - t.x) * spring;
+        t.vy += (pos.y - t.y) * spring;
+        // FIX: update node 0 position (was missing, causing it to stay at origin)
+        t.vx *= this.friction;
+        t.vy *= this.friction;
+        t.x += t.vx;
+        t.y += t.vy;
+        spring *= E.tension;
+        for (let i = 1; i < this.nodes.length; i++) {
+          t = this.nodes[i];
+          const prev = this.nodes[i - 1];
+          t.vx += (prev.x - t.x) * spring;
+          t.vy += (prev.y - t.y) * spring;
+          t.vx += prev.vx * E.dampening;
+          t.vy += prev.vy * E.dampening;
+          t.vx *= this.friction;
+          t.vy *= this.friction;
+          t.x += t.vx;
+          t.y += t.vy;
+          spring *= E.tension;
+        }
+      };
+      TrailLine.prototype.draw = function() {
+        let n = this.nodes[0].x, i = this.nodes[0].y;
+        ctx.beginPath();
+        ctx.moveTo(n, i);
+        for (let a = 1; a < this.nodes.length - 2; a++) {
+          const e = this.nodes[a], t = this.nodes[a + 1];
+          n = 0.5 * (e.x + t.x);
+          i = 0.5 * (e.y + t.y);
+          ctx.quadraticCurveTo(e.x, e.y, n, i);
+        }
+        const e = this.nodes[this.nodes.length - 2];
+        const t = this.nodes[this.nodes.length - 1];
+        ctx.quadraticCurveTo(e.x, e.y, t.x, t.y);
+        ctx.stroke();
+        ctx.closePath();
+      };
+
+      function initTrails() {
+        lines.length = 0;
+        for (let i = 0; i < E.trails; i++) {
+          lines.push(new TrailLine(0.45 + (i / E.trails) * 0.025));
+        }
+      }
+
+      function render() {
+        if (!running) return;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Only draw trails after user has moved mouse at least once
+        if (!hasMoved) {
+          frame++;
+          requestAnimationFrame(render);
+          return;
+        }
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.strokeStyle = 'hsla(' + Math.round(oscillator.update()) + ',60%,50%,0.04)';
+        ctx.lineWidth = 6;
+        for (let i = 0; i < lines.length; i++) {
+          lines[i].update();
+          lines[i].draw();
+        }
+        frame++;
+        requestAnimationFrame(render);
+      }
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      // Mouse/touch handlers — use clientX/Y consistently (canvas is position:fixed)
+      function onMove(e) {
+        if (e.touches && e.touches.length) {
+          pos.x = e.touches[0].clientX;
+          pos.y = e.touches[0].clientY;
+        } else if (e.clientX !== undefined) {
+          pos.x = e.clientX;
+          pos.y = e.clientY;
+        }
+        if (!hasMoved) {
+          hasMoved = true;
+          // Re-initialize all trail nodes to current cursor position
+          for (let i = 0; i < lines.length; i++) {
+            for (let j = 0; j < lines[i].nodes.length; j++) {
+              lines[i].nodes[j].x = pos.x;
+              lines[i].nodes[j].y = pos.y;
+              lines[i].nodes[j].vx = 0;
+              lines[i].nodes[j].vy = 0;
+            }
+          }
+        }
+      }
+
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('touchmove', onMove, { passive: true });
+      document.addEventListener('touchstart', onMove, { passive: true });
+      window.addEventListener('resize', resize);
+      window.addEventListener('blur', () => { running = false; });
+      window.addEventListener('focus', () => { if (!running) { running = true; render(); } });
+
+      resize();
+      initTrails();
+      render();
+    })();
+
+    // B. Typewriter for Feature Names
+    (function() {
+      const textEl = document.getElementById('twFeatureText');
+      const features = [
+        'Smart Budgeting.',
+        'Instant Transfers.',
+        'AI Insights.',
+        'Secure Payments.',
+        'Savings Goals.',
+        'Investment Tracking.'
+      ];
+      let idx = 0;
+
+      function type(text, cb) {
+        let i = 0;
+        function next() {
+          i++;
+          textEl.textContent = text.slice(0, i);
+          if (i < text.length) setTimeout(next, 55 + Math.random() * 30);
+          else setTimeout(cb, 2000);
+        }
+        setTimeout(next, 55);
+      }
+
+      function erase(text, cb) {
+        let i = text.length;
+        function next() {
+          i--;
+          textEl.textContent = text.slice(0, i);
+          if (i > 0) setTimeout(next, 25);
+          else setTimeout(cb, 400);
+        }
+        setTimeout(next, 25);
+      }
+
+      function cycle() {
+        const text = features[idx];
+        type(text, () => {
+          erase(text, () => {
+            idx = (idx + 1) % features.length;
+            cycle();
+          });
+        });
+      }
+      cycle();
+    })();
+
+    // C. Mobile Menu
+    (function() {
+      const toggle = document.getElementById('menuToggle');
+      const backdrop = document.getElementById('menuBackdrop');
+      const sheet = document.getElementById('menuSheet');
+      const close = document.getElementById('menuClose');
+      let open = false;
+
+      function setOpen(val) {
+        open = val;
+        if (val) {
+          backdrop.style.pointerEvents = 'auto';
+          anime({ targets: backdrop, opacity: [0, 1], duration: 300, easing: 'easeOutQuad' });
+          anime({ targets: sheet, translateX: ['100%', '0%'], duration: 400, easing: 'easeOutCubic' });
+        } else {
+          backdrop.style.pointerEvents = 'none';
+          anime({ targets: backdrop, opacity: [1, 0], duration: 250, easing: 'easeInQuad' });
+          anime({ targets: sheet, translateX: ['0%', '100%'], duration: 350, easing: 'easeInCubic' });
+        }
+      }
+      toggle.addEventListener('click', () => setOpen(!open));
+      close.addEventListener('click', () => setOpen(false));
+      backdrop.addEventListener('click', () => setOpen(false));
+      document.querySelectorAll('#menuSheet a').forEach(l => l.addEventListener('click', () => setOpen(false)));
+    })();
+
+    // D. Scroll Reveal Animations
+    (function() {
+      const reveals = document.querySelectorAll('.feat-reveal');
+      if (reveals.length) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              anime({
+                targets: Array.from(reveals),
+                opacity: [0, 1],
+                translateY: [28, 0],
+                delay: anime.stagger(120, { start: 80 }),
+                duration: 700,
+                easing: 'easeOutCubic'
+              });
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.08 });
+        obs.observe(reveals[0]);
+      }
+    })();
+
+    // E. Orbital Timeline
+    (function() {
+      const container = document.getElementById('orbitalContainer');
+      if (!container) return;
+
+      const items = [
+        { id: 1, title: 'One-Tap Transfers', status: 'completed', statusLabel: 'ANIMATED', energy: 95, relatedIds: [4, 7],
+          desc: 'One-tap instant local transfers with a smooth confirmation ripple. The send button pulses, the amount slides up, and a success checkmark draws itself — all in under 300ms.',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>' },
+        { id: 2, title: 'Budget Alerts', status: 'completed', statusLabel: 'ANIMATED', energy: 88, relatedIds: [3, 5],
+          desc: 'Smart budget notifications slide in from the top with haptic feedback. Progress rings animate as you approach limits, and the AI adjusts your categories with a smooth rebalance transition.',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 9h20"/><path d="M9 21V9"/></svg>' },
+        { id: 3, title: 'Goal Progress', status: 'in-progress', statusLabel: 'INTERACTIVE', energy: 82, relatedIds: [2, 6],
+          desc: 'Savings goals feature a fluid progress animation — the bar fills with a spring ease, milestone confetti bursts at 25/50/75/100%, and the goal card flips to reveal celebration visuals.',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2"/><circle cx="14" cy="11" r="1"/></svg>' },
+        { id: 4, title: 'Swipe Cards', status: 'completed', statusLabel: 'ANIMATED', energy: 90, relatedIds: [1, 5],
+          desc: 'Virtual cards are created with a swipe-right gesture. The card flips to reveal details, freezes with a toggle animation, and supports Apple Pay with a double-click micro-interaction.',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"/><line x1="1" y1="10" x2="23" y2="10"/></svg>' },
+        { id: 5, title: 'Spending Insights', status: 'in-progress', statusLabel: 'INTERACTIVE', energy: 78, relatedIds: [2, 4],
+          desc: 'AI categorizes transactions with a morphing chart — bars grow on load, pie slices animate in sequence, and overspending categories pulse red with a gentle shake micro-interaction.',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>' },
+        { id: 6, title: 'Portfolio Pulse', status: 'pending', statusLabel: 'LIVE DATA', energy: 65, relatedIds: [3, 7],
+          desc: 'Investment tickers update in real-time with number scroll animations. Charts draw with a smooth path reveal, and portfolio rebalancing shows a drag-and-drop with magnetic snap.',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>' },
+        { id: 7, title: 'Biometric Unlock', status: 'completed', statusLabel: 'ANIMATED', energy: 96, relatedIds: [1, 6],
+          desc: 'Face ID scan animates with a concentric ring pulse. Fingerprint auth shows a radial fill on press, and the security shield locks/unlocks with a satisfying toggle + haptic tap.',
+          icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7V12C3 17.25 6.75 21.25 12 22C17.25 21.25 21 17.25 21 12V7L12 2Z"/><path d="M9 12L11 14L15 10"/></svg>' }
+      ];
+
+      let rotationAngle = 0;
+      let autoRotate = true;
+      let activeId = null;
+      let animFrameId = null;
+      const isMobile = window.innerWidth <= 768;
+      const radius = isMobile ? 155 : 215;
+      const nodeEls = {};
+
+      // Build nodes
+      items.forEach((item) => {
+        const el = document.createElement('div');
+        el.className = 'orbit-node';
+        el.dataset.id = item.id;
+
+        // Glow
+        const glow = document.createElement('div');
+        glow.className = 'orbit-glow';
+        const glowSize = item.energy * 0.6 + 60;
+        glow.style.cssText = 'width:' + glowSize + 'px;height:' + glowSize + 'px;left:' + (24 - glowSize/2) + 'px;top:' + (24 - glowSize/2) + 'px;';
+
+        // Dot
+        const dot = document.createElement('div');
+        dot.className = 'orbit-node-dot';
+        dot.innerHTML = item.icon;
+
+        // Label
+        const label = document.createElement('div');
+        label.className = 'orbit-node-label';
+        label.textContent = item.title;
+
+        // Card
+        const card = document.createElement('div');
+        card.className = 'orbit-card';
+        card.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">' +
+            '<span class="orbit-card-badge ' + item.status + '">' + item.statusLabel + '</span>' +
+          '</div>' +
+          '<h4 style="font-size:14px;font-weight:700;color:#192837;margin:0 0 8px">' + item.title + '</h4>' +
+          '<p style="font-size:12px;line-height:1.6;color:rgba(25,40,55,0.55);margin:0 0 14px">' + item.desc + '</p>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(25,40,55,0.5);margin-bottom:6px">' +
+            '<span style="display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/></svg> Energy</span>' +
+            '<span style="font-family:monospace">' + item.energy + '%</span>' +
+          '</div>' +
+          '<div class="orbit-card-energy"><div class="orbit-card-energy-bar" style="width:' + item.energy + '%"></div></div>';
+
+        el.appendChild(glow);
+        el.appendChild(dot);
+        el.appendChild(label);
+        el.appendChild(card);
+
+        el.addEventListener('click', function(e) {
+          e.stopPropagation();
+          toggleNode(item.id);
+        });
+
+        container.appendChild(el);
+        nodeEls[item.id] = el;
+      });
+
+      // Position calculation
+      function calcPos(index, total) {
+        var angle = ((index / total) * 360 + rotationAngle) % 360;
+        var rad = (angle * Math.PI) / 180;
+        var x = radius * Math.cos(rad);
+        var y = radius * Math.sin(rad);
+        var z = Math.round(100 + 50 * Math.cos(rad));
+        var opacity = Math.max(0.45, Math.min(1, 0.45 + 0.55 * ((1 + Math.sin(rad)) / 2)));
+        return { x: x, y: y, z: z, opacity: opacity };
+      }
+
+      function updatePositions() {
+        items.forEach(function(item, i) {
+          var p = calcPos(i, items.length);
+          var el = nodeEls[item.id];
+          el.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px)';
+          if (!el.classList.contains('active')) {
+            el.style.zIndex = p.z;
+            el.style.opacity = p.opacity;
+          }
+        });
+      }
+
+      // Auto-rotate loop
+      function tick() {
+        if (autoRotate) {
+          rotationAngle = (rotationAngle + 0.15) % 360;
+        }
+        updatePositions();
+        animFrameId = requestAnimationFrame(tick);
+      }
+
+      // Toggle node expand
+      function toggleNode(id) {
+        if (activeId === id) {
+          // Deselect
+          nodeEls[id].classList.remove('active');
+          nodeEls[id].style.zIndex = '';
+          nodeEls[id].style.opacity = '';
+          clearRelated();
+          activeId = null;
+          autoRotate = true;
+          return;
+        }
+        // Deselect previous
+        if (activeId !== null) {
+          nodeEls[activeId].classList.remove('active');
+          nodeEls[activeId].style.zIndex = '';
+          nodeEls[activeId].style.opacity = '';
+        }
+        clearRelated();
+
+        activeId = id;
+        autoRotate = false;
+        var el = nodeEls[id];
+        el.classList.add('active');
+        el.style.zIndex = 200;
+        el.style.opacity = 1;
+
+        // Highlight related
+        var item = items.find(function(x) { return x.id === id; });
+        if (item) {
+          item.relatedIds.forEach(function(rid) {
+            if (nodeEls[rid]) nodeEls[rid].classList.add('related');
+          });
+        }
+
+        // Rotate to center this node at top
+        var idx = items.findIndex(function(x) { return x.id === id; });
+        var targetAngle = ((idx / items.length) * 360);
+        var dest = (270 - targetAngle) % 360;
+        // Smooth rotation via anime
+        anime.remove({ rotationAngle: rotationAngle });
+        anime({
+          targets: { val: rotationAngle },
+          val: dest,
+          duration: 600,
+          easing: 'easeInOutCubic',
+          update: function(anim) {
+            rotationAngle = parseFloat(anim.animations[0].currentValue);
+          }
+        });
+      }
+
+      function clearRelated() {
+        Object.values(nodeEls).forEach(function(el) {
+          el.classList.remove('related');
+        });
+      }
+
+      // Click on background to deselect
+      container.addEventListener('click', function(e) {
+        if (e.target === container || e.target.classList.contains('orbital-ring') || e.target.classList.contains('orbital-center') || e.target.classList.contains('orbital-center-inner')) {
+          if (activeId !== null) {
+            nodeEls[activeId].classList.remove('active');
+            nodeEls[activeId].style.zIndex = '';
+            nodeEls[activeId].style.opacity = '';
+            clearRelated();
+            activeId = null;
+            autoRotate = true;
+          }
+        }
+      });
+
+      // Scroll-triggered start
+      var started = false;
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !started) {
+            started = true;
+            tick();
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.15 });
+      obs.observe(container);
+
+      // Initial positioning (static, before scroll)
+      updatePositions();
+
+      // Pause on tab blur
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+        } else if (started) {
+          tick();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

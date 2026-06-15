@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallet Pro — Smart Finance, Simplified</title>
+  <link href="https://db.onlinewebfonts.com/c/04e6981992c0e2e7642af2074ebe3901?family=Helvetica+Now+Display+Bold" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    :root {
+      --font-heading: 'Helvetica Now Display Bold', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --color-text: #192837;
+      --color-accent: #7342E2;
+      --color-login-bg: #F2F2EE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-heading { font-family: var(--font-heading); }
+
+    /* Page Loader */
+    #pageLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #192837;
+      transition: none;
+    }
+    .loader-ring {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(115,66,226,0.15);
+      border-top-color: #7342E2;
+      border-radius: 50%;
+      animation: loaderSpin 0.85s linear infinite;
+    }
+    .loader-text {
+      margin-top: 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.5);
+    }
+    .loader-bar-track {
+      width: 120px;
+      height: 2px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #7342E2;
+      border-radius: 2px;
+      animation: loaderBar 1.8s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    @keyframes loaderSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes loaderBar {
+      0% { width: 0%; }
+      60% { width: 72%; }
+      100% { width: 100%; }
+    }
+
+    /* Hero load-in initial states */
+    .hero-animate-in {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .phone-mockup {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    /* Testimonials Section Background */
+    .testimonials-bg {
+      background: linear-gradient(180deg, #F2F2EE 0%, #E8E6E0 100%);
+    }
+
+    /* Testimonial Carousel */
+    .testimonial-track-wrapper {
+      overflow: hidden;
+      position: relative;
+    }
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .testimonial-slide {
+      flex: 0 0 100%;
+      padding: 0 8px;
+    }
+    @media (min-width: 1024px) {
+      .testimonial-slide {
+        flex: 0 0 50%;
+      }
+    }
+    .testimonial-card {
+      background: #ffffff;
+      border: 1px solid rgba(25,40,55,0.06);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 1px 3px rgba(25,40,55,0.04);
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(25,40,55,0.1);
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(25,40,55,0.12);
+      transition: background 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+    .carousel-dot.active {
+      background: #7342E2;
+      transform: scale(1.25);
+    }
+    .carousel-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(25,40,55,0.08);
+      box-shadow: 0 2px 8px rgba(25,40,55,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+    .carousel-nav-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(25,40,55,0.12);
+    }
+    .carousel-nav-btn:active {
+      transform: scale(0.92);
+    }
+    .testimonial-section-heading {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    /* How It Works Section */
+    .hiw-wrapper {
+      background: linear-gradient(180deg, #E8E6E0 0%, #F2F2EE 14%, #F2F2EE 100%);
+    }
+    .hiw-phone-container {
+      perspective: 1200px;
+    }
+    .hiw-phone {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(12deg) scale(0.92);
+      box-shadow:
+        0 0 0 rgba(25,40,55,0),
+        0 9px 20px rgba(25,40,55,0.08),
+        0 37px 37px rgba(25,40,55,0.06),
+        0 84px 50px rgba(25,40,55,0.04),
+        0 149px 60px rgba(25,40,55,0.02);
+    }
+    .hiw-phone.is-active {
+      transform: rotateX(0deg) scale(1);
+      box-shadow:
+        0 0 0 rgba(0,0,0,0),
+        0 12px 28px rgba(115,66,226,0.10),
+        0 40px 60px rgba(25,40,55,0.10);
+    }
+    .hiw-screen {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: scale(0.96);
+      pointer-events: none;
+    }
+    .hiw-screen.is-visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .hiw-step-card {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .hiw-step-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hiw-step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #7342E2;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hiw-step-card.is-visible .hiw-step-number {
+      box-shadow: 0 4px 20px rgba(115,66,226,0.35);
+      transform: scale(1.08);
+    }
+    .hiw-connector {
+      width: 2px;
+      height: 48px;
+      background: linear-gradient(180deg, #7342E2 0%, rgba(115,66,226,0.15) 100%);
+      margin-left: 23px;
+    }
+
+    /* Security Section */
+    .security-section {
+      background: linear-gradient(180deg, #F2F2EE 0%, #E8E6E0 100%);
+      position: relative;
+    }
+    .security-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(180deg, transparent 0%, #7342E2 100%);
+    }
+    .security-heading {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .security-card {
+      background: #ffffff;
+      border: 1px solid rgba(25,40,55,0.07);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    .security-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(115,66,226,0.10);
+      border-color: rgba(115,66,226,0.25);
+    }
+    .security-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .security-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(115,66,226,0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: background 0.3s ease;
+    }
+    .security-card:hover .security-icon-wrap {
+      background: rgba(115,66,226,0.16);
+    }
+    .compliance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid rgba(25,40,55,0.08);
+      border-radius: 100px;
+      padding: 8px 18px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .compliance-badge:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(25,40,55,0.08);
+    }
+    .compliance-badge.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* CTA Section — Typewriter */
+    .cta-section {
+      background: linear-gradient(180deg, #E8E6E0 0%, #F2F2EE 40%, #F2F2EE 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(115,66,226,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-heading {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .cta-subtext {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .cta-buttons {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .cta-trust {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    /* Typewriter */
+    .typewriter-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-height: 3.6em;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .typewriter-text {
+      display: inline;
+    }
+    .typewriter-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.05em;
+      background: #7342E2;
+      border-radius: 2px;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: cursorBlink 0.9s ease-in-out infinite;
+    }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    /* CTA Buttons */
+    .cta-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      background: #7342E2;
+      color: white;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      box-shadow: 0 4px 20px rgba(115,66,226,0.25);
+    }
+    .cta-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(115,66,226,0.35);
+      background: #6535d1;
+    }
+    .cta-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      background: #ffffff;
+      color: #192837;
+      border: 1px solid rgba(25,40,55,0.10);
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 1px 4px rgba(25,40,55,0.05);
+    }
+    .cta-btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(25,40,55,0.10);
+      border-color: rgba(115,66,226,0.25);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #192837;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-size: 60px 60px;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+      pointer-events: none;
+    }
+    .footer-aurora {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 80vw;
+      height: 60vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(115,66,226,0.10) 0%, rgba(115,66,226,0.04) 40%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+      animation: footerBreathe 8s ease-in-out infinite alternate;
+    }
+    @keyframes footerBreathe {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    }
+    .footer-giant-text {
+      font-size: 22vw;
+      line-height: 0.75;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      position: absolute;
+      bottom: -5vh;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* Marquee */
+    .footer-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: footerMarquee 35s linear infinite;
+    }
+    @keyframes footerMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    /* Link columns */
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 16px;
+    }
+    .footer-link {
+      display: block;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      padding: 5px 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-link:hover {
+      color: #7342E2;
+      transform: translateX(3px);
+    }
+    /* Social pills */
+    .footer-social-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.5);
+      transition: all 0.3s ease;
+    }
+    .footer-social-pill:hover {
+      background: rgba(115,66,226,0.15);
+      border-color: rgba(115,66,226,0.3);
+      color: #7342E2;
+      transform: translateY(-2px);
+    }
+    /* Back to top */
+    .footer-back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .footer-back-top:hover {
+      background: rgba(115,66,226,0.15);
+      border-color: rgba(115,66,226,0.3);
+      color: #7342E2;
+      transform: translateY(-2px);
+    }
+    /* Reveal animations */
+    .footer-reveal {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative bg-[#192837]">
+
+  <!-- ========== PAGE LOADER ========== -->
+  <div id="pageLoader">
+    <svg width="40" height="40" viewBox="0 0 256 256" fill="white" class="mb-1">
+      <path d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z"/>
+    </svg>
+    <div class="loader-ring"></div>
+    <p class="loader-text">LOADING WALLET PRO</p>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- ========== HERO SECTION (with scoped video background) ========== -->
+  <div class="relative overflow-hidden">
+
+    <!-- Video Background (scoped to hero only) -->
+    <video
+      class="absolute inset-0 z-0 w-full h-full object-cover"
+      autoplay muted loop playsinline
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260606_131516_eca35265-ea66-4fbd-8d52-22aae6e1a503.mp4"
+    ></video>
+
+    <!-- NAVBAR -->
+  <nav class="max-w-7xl mx-auto relative z-10 px-5 sm:px-8 py-4 sm:py-5">
+    <div class="flex justify-between items-center">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <svg width="32" height="32" viewBox="0 0 256 256" fill="#192837" class="inline-block">
+          <path d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z"/>
+        </svg>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex gap-8">
+        <a href="features.html" class="text-sm font-medium opacity-100 hover:opacity-70 transition-opacity duration-200">Features</a>
+        <a href="#" class="text-sm font-medium opacity-100 hover:opacity-70 transition-opacity duration-200">Cards</a>
+        <a href="#" class="text-sm font-medium opacity-100 hover:opacity-70 transition-opacity duration-200">Investments</a>
+        <a href="#" class="text-sm font-medium opacity-100 hover:opacity-70 transition-opacity duration-200">Security</a>
+        <a href="#" class="text-sm font-medium opacity-100 hover:opacity-70 transition-opacity duration-200">Support</a>
+      </div>
+
+      <!-- Desktop Buttons -->
+      <div class="hidden md:flex gap-3">
+        <button class="bg-[#7342E2] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:shadow-lg active:scale-95 transition-all">Download App</button>
+        <button class="bg-[#F2F2EE] text-[#192837] text-sm font-semibold px-5 py-2.5 rounded-full hover:shadow-lg active:scale-95 transition-all">Web Portal</button>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="menuToggle" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-black/5 transition-colors">
+        <svg id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <!-- Backdrop -->
+  <div id="menuBackdrop" class="fixed inset-0 z-40 bg-[#192837]/35 backdrop-blur-sm opacity-0 pointer-events-none transition-none"></div>
+
+  <!-- Sheet -->
+  <div id="menuSheet" class="fixed top-0 right-0 z-50 w-[min(88vw,360px)] h-dvh bg-[#CFC8C5] shadow-[-12px_0_48px_rgba(25,40,55,0.18)] translate-x-full">
+    <!-- Sheet Header -->
+    <div class="flex items-center justify-between px-6 py-5">
+      <svg width="28" height="28" viewBox="0 0 256 256" fill="#192837" class="inline-block">
+        <path d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z"/>
+      </svg>
+      <button id="menuClose" class="w-10 h-10 rounded-full bg-[#192837]/10 flex items-center justify-center active:scale-90 transition-transform">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2.5" stroke-linecap="round">
+          <line x1="4" y1="4" x2="20" y2="20" />
+          <line x1="20" y1="4" x2="4" y2="20" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="h-px bg-[#192837]/12 mx-6 my-4"></div>
+
+    <!-- Nav Links -->
+    <div class="flex flex-col gap-1 px-4">
+      <a href="features.html" class="drawer-link text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Features</a>
+      <a href="#" class="drawer-link text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Cards</a>
+      <a href="#" class="drawer-link text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Investments</a>
+      <a href="#" class="drawer-link text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Security</a>
+      <a href="#" class="drawer-link text-lg font-medium px-4 py-2 rounded-xl hover:bg-black/5 transition-colors">Support</a>
+    </div>
+
+    <!-- Divider -->
+    <div class="h-px bg-[#192837]/12 mx-6 my-4"></div>
+
+    <!-- Buttons -->
+    <div class="flex flex-col gap-3 px-6">
+      <button class="w-full bg-[#7342E2] text-white text-sm font-semibold py-3 rounded-full hover:shadow-lg active:scale-95 transition-all">Download App</button>
+      <button class="w-full bg-[#F2F2EE] text-[#192837] text-sm font-semibold py-3 rounded-full hover:shadow-lg active:scale-95 transition-all">Web Portal</button>
+    </div>
+  </div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="max-w-7xl mx-auto relative z-10 px-5 sm:px-8 pt-[clamp(40px,6vw,60px)] pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Left Column -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+
+        <!-- Heading -->
+        <h1 class="font-heading text-[clamp(1.85rem,4.5vw,2.85rem)] leading-[1.1] tracking-tight hero-animate-in">
+          <span class="inline-flex items-center flex-wrap justify-center lg:justify-start gap-x-2">
+            Spend
+            <!-- Wallet SVG -->
+            <svg class="inline-block w-[1.1em] h-[1.1em] -mt-1" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="6" width="20" height="14" rx="3" stroke="#7342E2" stroke-width="1.8" fill="#7342E2" fill-opacity="0.12"/>
+              <path d="M16 14h2" stroke="#7342E2" stroke-width="2" stroke-linecap="round"/>
+              <path d="M6 6V5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v1" stroke="#7342E2" stroke-width="1.5"/>
+            </svg>
+            Smarter, Grow
+            <!-- TrendingUp SVG -->
+            <svg class="inline-block w-[1.1em] h-[1.1em] -mt-1" viewBox="0 0 24 24" fill="none">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" stroke="#7342E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="16 7 22 7 22 13" stroke="#7342E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Faster
+          </span>
+          <span class="block mt-1">
+            Your All-in-One Finance Hub
+            <!-- ShieldLock SVG -->
+            <svg class="inline-block w-[1.1em] h-[1.1em] -mt-1 ml-1" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L3 7V12C3 17.25 6.75 21.25 12 22C17.25 21.25 21 17.25 21 12V7L12 2Z" fill="#7342E2" opacity="0.12" stroke="#7342E2" stroke-width="1.5"/>
+              <rect x="9.5" y="11" width="5" height="4.5" rx="1" stroke="#7342E2" stroke-width="1.5" fill="none"/>
+              <path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </h1>
+
+        <!-- Subtext -->
+        <p class="hero-animate-in text-[clamp(0.9rem,2.2vw,1.05rem)] text-[#192837]/80 leading-relaxed mt-6 max-w-[600px] mx-auto lg:mx-0">
+          Track spending, send money instantly, and grow your savings with AI-powered insights. Bank-grade encryption keeps every transaction secure — all from one beautifully simple app.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="cta-wrapper hero-animate-in flex flex-col sm:flex-row gap-4 mt-8 justify-center lg:justify-start">
+          <!-- iOS Button -->
+          <button class="bg-[#7342E2] text-white py-4 px-7 rounded-full shadow-[0_4px_24px_rgba(115,66,226,0.28)] flex items-center justify-center gap-3 text-sm font-semibold hover:shadow-xl active:scale-95 transition-all">
+            <span>Download for iOS</span>
+            <!-- QrCode SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="8" height="8" rx="1"/>
+              <rect x="14" y="2" width="8" height="8" rx="1"/>
+              <rect x="2" y="14" width="8" height="8" rx="1"/>
+              <rect x="14" y="14" width="4" height="4" rx="0.5"/>
+              <line x1="22" y1="14" x2="22" y2="18"/>
+              <line x1="18" y1="22" x2="22" y2="22"/>
+            </svg>
+          </button>
+          <!-- Android Button -->
+          <button class="bg-[#F2F2EE] text-[#192837] py-4 px-7 rounded-full shadow-[0_4px_24px_rgba(25,40,55,0.1)] flex items-center justify-center gap-3 text-sm font-semibold hover:shadow-lg active:scale-95 transition-all">
+            <span>Download for Android</span>
+            <!-- Download SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3V15"/>
+              <path d="M7 10L12 15L17 10"/>
+              <path d="M5 21H19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column - Smartphone Mockup -->
+      <div class="lg:col-span-5 hidden lg:flex justify-center">
+        <div class="phone-mockup w-[290px] h-[590px] border-[6px] border-[#192837] rounded-[42px] bg-[#192837]/5 backdrop-blur-md relative shadow-[0_24px_60px_rgba(25,40,55,0.25)] overflow-hidden">
+
+          <!-- Dynamic Island -->
+          <div class="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-4 bg-[#192837] rounded-full z-20"></div>
+
+          <!-- Mock Finance App Interface -->
+          <div class="absolute inset-0 flex flex-col pt-12 pb-6 px-5">
+            <!-- Status Bar -->
+            <div class="flex justify-between items-center text-[10px] font-semibold text-[#192837]/70 mb-4 px-1">
+              <span>9:41</span>
+              <div class="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#192837" opacity="0.6"><rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="11" width="4" height="11" rx="1"/><rect x="13" y="6" width="4" height="16" rx="1"/><rect x="19" y="1" width="4" height="21" rx="1" opacity="0.3"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2.5" opacity="0.6"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M8.5 16.05a6 6 0 0 1 7 0"/><circle cx="12" cy="20" r="1" fill="#192837"/></svg>
+                <svg width="22" height="12" viewBox="0 0 28 14" fill="none"><rect x="0.5" y="0.5" width="24" height="13" rx="3" stroke="#192837" opacity="0.4"/><rect x="2" y="2" width="18" height="9.5" rx="1.5" fill="#192837" opacity="0.6"/><rect x="26" y="4" width="2" height="6" rx="1" fill="#192837" opacity="0.3"/></svg>
+              </div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="bg-gradient-to-br from-[#7342E2] to-[#5a2fb8] rounded-2xl p-4 mb-3 text-white shadow-lg">
+              <p class="text-[10px] font-medium opacity-70">Total Balance</p>
+              <p class="text-2xl font-bold tracking-tight mt-1">$24,856<span class="text-sm font-normal opacity-60">.90</span></p>
+              <div class="flex items-center gap-1.5 mt-2">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round"/></svg>
+                <span class="text-[10px] font-semibold text-white/80">+8.2% this month</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <div class="flex-1 bg-white/20 rounded-lg py-1.5 text-center text-[9px] font-semibold">Send</div>
+                <div class="flex-1 bg-white/20 rounded-lg py-1.5 text-center text-[9px] font-semibold">Request</div>
+                <div class="flex-1 bg-white/20 rounded-lg py-1.5 text-center text-[9px] font-semibold">Top Up</div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex justify-between mb-3 px-1">
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-10 h-10 rounded-full bg-[#7342E2]/12 flex items-center justify-center">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                </div>
+                <span class="text-[8px] text-[#192837]/60 font-medium">Transfer</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-10 h-10 rounded-full bg-[#7342E2]/12 flex items-center justify-center">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+                </div>
+                <span class="text-[8px] text-[#192837]/60 font-medium">Cards</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-10 h-10 rounded-full bg-[#7342E2]/12 flex items-center justify-center">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2" stroke-linecap="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg>
+                </div>
+                <span class="text-[8px] text-[#192837]/60 font-medium">Savings</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-10 h-10 rounded-full bg-[#7342E2]/12 flex items-center justify-center">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                </div>
+                <span class="text-[8px] text-[#192837]/60 font-medium">Analytics</span>
+              </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="bg-white/50 backdrop-blur rounded-2xl p-3.5 mb-3 shadow-sm flex-1">
+              <p class="text-[10px] font-semibold text-[#192837]/60 mb-2.5">Recent Transactions</p>
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-orange-100 flex items-center justify-center">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-[10px] font-semibold text-[#192837]">Amazon</p>
+                      <p class="text-[8px] text-[#192837]/40">Shopping</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-red-500">-$124.99</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-green-100 flex items-center justify-center">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-[10px] font-semibold text-[#192837]">Salary Deposit</p>
+                      <p class="text-[8px] text-[#192837]/40">Income</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-green-600">+$5,400</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-blue-100 flex items-center justify-center">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    </div>
+                    <div>
+                      <p class="text-[10px] font-semibold text-[#192837]">Netflix</p>
+                      <p class="text-[8px] text-[#192837]/40">Subscription</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-red-500">-$15.99</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-auto">
+              <div class="w-32 h-1 bg-[#192837]/30 rounded-full mx-auto"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  </div><!-- end hero scoped wrapper -->
+
+  <!-- ========== TESTIMONIALS SECTION ========== -->
+  <div class="testimonials-bg">
+    <section class="max-w-7xl mx-auto relative z-10 px-5 sm:px-8 py-20 lg:py-28">
+    <div class="flex flex-col gap-10">
+
+      <!-- Section Heading -->
+      <div class="testimonial-section-heading">
+        <h2 class="font-heading text-[clamp(1.5rem,4vw,2.6rem)] leading-[1.1] tracking-tight lg:max-w-xl">
+          Trusted by thousands
+          <span class="inline-flex items-center gap-x-1.5">
+            of users
+            <!-- HeartHandshake SVG -->
+            <svg class="inline-block w-[1em] h-[1em] -mt-0.5" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#7342E2" opacity="0.2" stroke="#7342E2" stroke-width="1.5"/>
+            </svg>
+          </span>
+          worldwide
+        </h2>
+        <p class="text-[clamp(0.85rem,2vw,1rem)] text-[#192837]/70 leading-relaxed mt-4 max-w-lg">
+          Real stories from people who transformed their financial habits with Wallet Pro.
+        </p>
+      </div>
+
+      <!-- Carousel -->
+      <div class="relative">
+        <!-- Track -->
+        <div class="testimonial-track-wrapper">
+          <div class="testimonial-track" id="testimonialTrack">
+
+            <!-- Slide 1 -->
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <svg class="w-8 h-8 stroke-[#7342E2] stroke-1 opacity-40 mb-4" viewBox="0 0 24 24" fill="none"><path d="M3 21c3-3 4-6 4-10a4 4 0 1 1 8 0c0 4 1 7 4 10" stroke-linecap="round"/><path d="M12 3v2" stroke-linecap="round"/></svg>
+                <div class="flex flex-col gap-4">
+                  <div>
+                    <h3 class="text-lg font-semibold tracking-tight">Best financial decision I ever made</h3>
+                    <p class="text-[#192837]/60 text-sm leading-relaxed mt-1.5">Wallet Pro helped me save over $4,000 in six months. The spending insights are incredibly intuitive — I finally understand where my money goes.</p>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-[#7342E2]/15 flex items-center justify-center text-[10px] font-bold text-[#7342E2]">SM</div>
+                    <div>
+                      <p class="text-xs font-semibold">Sarah Mitchell</p>
+                      <p class="text-[10px] text-[#192837]/40">Freelance Designer</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <svg class="w-8 h-8 stroke-[#7342E2] stroke-1 opacity-40 mb-4" viewBox="0 0 24 24" fill="none"><path d="M3 21c3-3 4-6 4-10a4 4 0 1 1 8 0c0 4 1 7 4 10" stroke-linecap="round"/><path d="M12 3v2" stroke-linecap="round"/></svg>
+                <div class="flex flex-col gap-4">
+                  <div>
+                    <h3 class="text-lg font-semibold tracking-tight">Transfers are instant and effortless</h3>
+                    <p class="text-[#192837]/60 text-sm leading-relaxed mt-1.5">I used to waste time with banking apps. Now I send money to friends in seconds. The interface is so clean it feels like the future of finance.</p>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-[#7342E2]/15 flex items-center justify-center text-[10px] font-bold text-[#7342E2]">JK</div>
+                    <div>
+                      <p class="text-xs font-semibold">James Kim</p>
+                      <p class="text-[10px] text-[#192837]/40">Software Engineer</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <svg class="w-8 h-8 stroke-[#7342E2] stroke-1 opacity-40 mb-4" viewBox="0 0 24 24" fill="none"><path d="M3 21c3-3 4-6 4-10a4 4 0 1 1 8 0c0 4 1 7 4 10" stroke-linecap="round"/><path d="M12 3v2" stroke-linecap="round"/></svg>
+                <div class="flex flex-col gap-4">
+                  <div>
+                    <h3 class="text-lg font-semibold tracking-tight">My savings grew 18% in three months</h3>
+                    <p class="text-[#192837]/60 text-sm leading-relaxed mt-1.5">The AI-powered savings goals are genius. It automatically sets aside money I won't miss and watches it grow. Genuinely life-changing.</p>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-[#7342E2]/15 flex items-center justify-center text-[10px] font-bold text-[#7342E2]">AL</div>
+                    <div>
+                      <p class="text-xs font-semibold">Amara Lopez</p>
+                      <p class="text-[10px] text-[#192837]/40">Small Business Owner</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <svg class="w-8 h-8 stroke-[#7342E2] stroke-1 opacity-40 mb-4" viewBox="0 0 24 24" fill="none"><path d="M3 21c3-3 4-6 4-10a4 4 0 1 1 8 0c0 4 1 7 4 10" stroke-linecap="round"/><path d="M12 3v2" stroke-linecap="round"/></svg>
+                <div class="flex flex-col gap-4">
+                  <div>
+                    <h3 class="text-lg font-semibold tracking-tight">Security I can actually trust</h3>
+                    <p class="text-[#192837]/60 text-sm leading-relaxed mt-1.5">After a fraud attempt on my old bank, Wallet Pro's instant freeze and biometric auth gave me real peace of mind. Top-tier protection.</p>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-[#7342E2]/15 flex items-center justify-center text-[10px] font-bold text-[#7342E2]">DR</div>
+                    <div>
+                      <p class="text-xs font-semibold">Daniel Reyes</p>
+                      <p class="text-[10px] text-[#192837]/40">Marketing Director</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <svg class="w-8 h-8 stroke-[#7342E2] stroke-1 opacity-40 mb-4" viewBox="0 0 24 24" fill="none"><path d="M3 21c3-3 4-6 4-10a4 4 0 1 1 8 0c0 4 1 7 4 10" stroke-linecap="round"/><path d="M12 3v2" stroke-linecap="round"/></svg>
+                <div class="flex flex-col gap-4">
+                  <div>
+                    <h3 class="text-lg font-semibold tracking-tight">Finally ditched my spreadsheet budget</h3>
+                    <p class="text-[#192837]/60 text-sm leading-relaxed mt-1.5">I tracked every penny manually for years. Wallet Pro does it automatically and better. The monthly reports are a game-changer for planning.</p>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-[#7342E2]/15 flex items-center justify-center text-[10px] font-bold text-[#7342E2]">EP</div>
+                    <div>
+                      <p class="text-xs font-semibold">Elena Petrova</p>
+                      <p class="text-[10px] text-[#192837]/40">Financial Analyst</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="testimonial-slide">
+              <div class="testimonial-card">
+                <svg class="w-8 h-8 stroke-[#7342E2] stroke-1 opacity-40 mb-4" viewBox="0 0 24 24" fill="none"><path d="M3 21c3-3 4-6 4-10a4 4 0 1 1 8 0c0 4 1 7 4 10" stroke-linecap="round"/><path d="M12 3v2" stroke-linecap="round"/></svg>
+                <div class="flex flex-col gap-4">
+                  <div>
+                    <h3 class="text-lg font-semibold tracking-tight">Our whole team switched to Wallet Pro</h3>
+                    <p class="text-[#192837]/60 text-sm leading-relaxed mt-1.5">Splitting expenses, shared budgets, instant reimbursements — it handles everything our small team needs without any friction.</p>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-[#7342E2]/15 flex items-center justify-center text-[10px] font-bold text-[#7342E2]">MT</div>
+                    <div>
+                      <p class="text-xs font-semibold">Marcus Thompson</p>
+                      <p class="text-[10px] text-[#192837]/40">Startup Co-founder</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <div class="flex items-center justify-between mt-6">
+          <div class="flex items-center gap-2">
+            <button class="carousel-nav-btn" id="carouselPrev" aria-label="Previous">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel-nav-btn" id="carouselNext" aria-label="Next">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="flex items-center gap-2" id="carouselDots"></div>
+        </div>
+      </div>
+
+    </div>
+    </section>
+  </div>
+
+  <!-- ========== HOW IT WORKS SECTION ========== -->
+  <div class="hiw-wrapper">
+    <section class="max-w-7xl mx-auto relative z-10 px-5 sm:px-8 pt-28 lg:pt-40 pb-20 lg:pb-32" id="howItWorks">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16 lg:mb-24 hiw-step-card">
+        <h2 class="font-heading text-[clamp(1.5rem,4vw,2.6rem)] leading-[1.1] tracking-tight text-[#192837]">
+          How It
+          <span class="inline-flex items-center gap-x-1.5">
+            Works
+            <!-- Zap SVG -->
+            <svg class="inline-block w-[1em] h-[1em] -mt-0.5" viewBox="0 0 24 24" fill="none">
+              <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#7342E2" opacity="0.25" stroke="#7342E2" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </h2>
+        <p class="text-[clamp(0.85rem,2vw,1rem)] text-[#192837]/50 leading-relaxed mt-4 max-w-md mx-auto">
+          Three simple steps to transform your financial life.
+        </p>
+      </div>
+
+      <!-- Content Grid: Sticky Phone + Scrollable Steps -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left: Sticky Phone -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="hiw-phone-container flex justify-center">
+            <div class="hiw-phone w-[260px] h-[530px] border-[5px] border-[#192837]/15 rounded-[38px] bg-[#192837] relative overflow-hidden">
+
+              <!-- Dynamic Island -->
+              <div class="absolute top-3.5 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-black rounded-full z-20"></div>
+
+              <!-- Screen 1: Create Account -->
+              <div class="hiw-screen is-visible" id="hiwScreen1">
+                <div class="absolute inset-0 flex flex-col pt-11 pb-5 px-4 bg-gradient-to-b from-[#7342E2]/10 to-[#192837]">
+                  <!-- Status bar -->
+                  <div class="flex justify-between items-center text-[9px] font-semibold text-white/50 mb-5 px-0.5">
+                    <span>9:41</span>
+                    <div class="flex items-center gap-1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="white" opacity="0.5"><rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="11" width="4" height="11" rx="1"/><rect x="13" y="6" width="4" height="16" rx="1"/></svg>
+                      <svg width="18" height="10" viewBox="0 0 28 14" fill="none"><rect x="0.5" y="0.5" width="24" height="13" rx="3" stroke="white" opacity="0.3"/><rect x="2" y="2" width="16" height="9.5" rx="1.5" fill="white" opacity="0.5"/></svg>
+                    </div>
+                  </div>
+                  <!-- Content -->
+                  <div class="flex flex-col items-center text-center mb-5">
+                    <div class="w-12 h-12 rounded-full bg-[#7342E2]/20 flex items-center justify-center mb-3">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <p class="text-white text-sm font-bold">Create Account</p>
+                    <p class="text-white/40 text-[9px] mt-1">Takes less than 60 seconds</p>
+                  </div>
+                  <!-- Form fields -->
+                  <div class="flex flex-col gap-2.5">
+                    <div class="bg-white/8 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <span class="text-white/30 text-[10px]">Full Name</span>
+                    </div>
+                    <div class="bg-white/8 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.4"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg>
+                      <span class="text-white/30 text-[10px]">Email Address</span>
+                    </div>
+                    <div class="bg-white/8 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      <span class="text-white/30 text-[10px]">Password</span>
+                    </div>
+                    <div class="bg-[#7342E2] rounded-xl py-2.5 text-center mt-1">
+                      <span class="text-white text-[10px] font-semibold">Create Account</span>
+                    </div>
+                  </div>
+                  <p class="text-white/25 text-[8px] text-center mt-3">By signing up, you agree to our Terms of Service</p>
+                </div>
+              </div>
+
+              <!-- Screen 2: Link Accounts -->
+              <div class="hiw-screen" id="hiwScreen2">
+                <div class="absolute inset-0 flex flex-col pt-11 pb-5 px-4 bg-gradient-to-b from-[#192837] to-[#0f1a26]">
+                  <div class="flex justify-between items-center text-[9px] font-semibold text-white/50 mb-5 px-0.5">
+                    <span>9:41</span>
+                    <div class="flex items-center gap-1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="white" opacity="0.5"><rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="11" width="4" height="11" rx="1"/><rect x="13" y="6" width="4" height="16" rx="1"/></svg>
+                      <svg width="18" height="10" viewBox="0 0 28 14" fill="none"><rect x="0.5" y="0.5" width="24" height="13" rx="3" stroke="white" opacity="0.3"/><rect x="2" y="2" width="16" height="9.5" rx="1.5" fill="white" opacity="0.5"/></svg>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-center text-center mb-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500/15 flex items-center justify-center mb-3">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <p class="text-white text-sm font-bold">Link Your Accounts</p>
+                    <p class="text-white/40 text-[9px] mt-1">Bank-grade encryption secured</p>
+                  </div>
+                  <!-- Bank cards -->
+                  <div class="flex flex-col gap-2">
+                    <div class="bg-white/8 rounded-xl px-3 py-2.5 flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+                        </div>
+                        <div>
+                          <p class="text-white text-[10px] font-semibold">Chase Bank</p>
+                          <p class="text-white/30 text-[8px]">****4829</p>
+                        </div>
+                      </div>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <div class="bg-white/8 rounded-xl px-3 py-2.5 flex items-center justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+                        </div>
+                        <div>
+                          <p class="text-white text-[10px] font-semibold">Wells Fargo</p>
+                          <p class="text-white/30 text-[8px]">****7261</p>
+                        </div>
+                      </div>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                    </div>
+                    <div class="bg-white/8 rounded-xl px-3 py-2.5 flex items-center justify-between border border-dashed border-white/10">
+                      <div class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" opacity="0.3"><path d="M12 5v14M5 12h14"/></svg>
+                        </div>
+                        <p class="text-white/30 text-[10px]">Add another account</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-auto flex items-center justify-center gap-1.5 pt-3">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span class="text-[8px] text-green-400 font-medium">256-bit SSL Encrypted</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 3: Financial Trends -->
+              <div class="hiw-screen" id="hiwScreen3">
+                <div class="absolute inset-0 flex flex-col pt-11 pb-5 px-4 bg-gradient-to-b from-[#192837] to-[#0f1a26]">
+                  <div class="flex justify-between items-center text-[9px] font-semibold text-white/50 mb-4 px-0.5">
+                    <span>9:41</span>
+                    <div class="flex items-center gap-1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="white" opacity="0.5"><rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="11" width="4" height="11" rx="1"/><rect x="13" y="6" width="4" height="16" rx="1"/></svg>
+                      <svg width="18" height="10" viewBox="0 0 28 14" fill="none"><rect x="0.5" y="0.5" width="24" height="13" rx="3" stroke="white" opacity="0.3"/><rect x="2" y="2" width="16" height="9.5" rx="1.5" fill="white" opacity="0.5"/></svg>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <p class="text-white text-sm font-bold">Financial Insights</p>
+                    <p class="text-white/40 text-[9px] mt-0.5">AI-powered optimization</p>
+                  </div>
+                  <!-- Mini chart card -->
+                  <div class="bg-gradient-to-br from-[#7342E2]/30 to-[#7342E2]/10 rounded-xl p-3 mb-2.5">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-white/60 text-[9px]">Net Worth</span>
+                      <span class="text-[8px] text-green-400 font-semibold bg-green-400/10 px-1.5 py-0.5 rounded-full">+12.4%</span>
+                    </div>
+                    <p class="text-white text-lg font-bold mb-2">$48,290<span class="text-xs font-normal text-white/40">.55</span></p>
+                    <!-- Mini chart bars -->
+                    <div class="flex items-end gap-1 h-10">
+                      <div class="flex-1 bg-[#7342E2]/30 rounded-sm" style="height:35%"></div>
+                      <div class="flex-1 bg-[#7342E2]/30 rounded-sm" style="height:50%"></div>
+                      <div class="flex-1 bg-[#7342E2]/40 rounded-sm" style="height:42%"></div>
+                      <div class="flex-1 bg-[#7342E2]/40 rounded-sm" style="height:65%"></div>
+                      <div class="flex-1 bg-[#7342E2]/50 rounded-sm" style="height:58%"></div>
+                      <div class="flex-1 bg-[#7342E2]/50 rounded-sm" style="height:72%"></div>
+                      <div class="flex-1 bg-[#7342E2]/60 rounded-sm" style="height:68%"></div>
+                      <div class="flex-1 bg-[#7342E2]/70 rounded-sm" style="height:85%"></div>
+                      <div class="flex-1 bg-[#7342E2]/80 rounded-sm" style="height:78%"></div>
+                      <div class="flex-1 bg-[#7342E2] rounded-sm" style="height:95%"></div>
+                    </div>
+                  </div>
+                  <!-- AI Insights -->
+                  <div class="bg-white/8 rounded-xl p-3 mb-2">
+                    <div class="flex items-center gap-2 mb-2">
+                      <div class="w-5 h-5 rounded-full bg-[#7342E2]/20 flex items-center justify-center">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><path d="M12 2L13.5 8.5L20 7L14.5 10.5L18 16L12 12.5L6 16L9.5 10.5L4 7L10.5 8.5L12 2Z"/></svg>
+                      </div>
+                      <span class="text-white text-[9px] font-semibold">AI Suggestion</span>
+                    </div>
+                    <p class="text-white/50 text-[8px] leading-relaxed">Move $340 to your savings goal. Based on your spending patterns, you can save 23% more this month.</p>
+                  </div>
+                  <!-- Spending breakdown -->
+                  <div class="bg-white/8 rounded-xl p-3">
+                    <p class="text-white/60 text-[9px] font-semibold mb-2">Spending Breakdown</p>
+                    <div class="flex gap-1.5">
+                      <div class="flex-1">
+                        <div class="h-1.5 rounded-full bg-[#7342E2] mb-1"></div>
+                        <span class="text-[7px] text-white/40">Housing 38%</span>
+                      </div>
+                      <div class="flex-1">
+                        <div class="h-1.5 rounded-full bg-blue-400 mb-1" style="width:60%"></div>
+                        <span class="text-[7px] text-white/40">Food 22%</span>
+                      </div>
+                      <div class="flex-1">
+                        <div class="h-1.5 rounded-full bg-green-400 mb-1" style="width:40%"></div>
+                        <span class="text-[7px] text-white/40">Other 18%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Bar -->
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-24 h-1 bg-white/20 rounded-full z-20"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Steps -->
+        <div class="lg:col-span-7 flex flex-col">
+
+          <!-- Step 1 -->
+          <div class="hiw-step-card" data-hiw-step="1">
+            <div class="flex gap-5 items-start">
+              <div class="hiw-step-number">1</div>
+              <div class="pt-1">
+                <h3 class="text-[#192837] text-xl font-bold tracking-tight">Create your account in 60 seconds</h3>
+                <p class="text-[#192837]/50 text-sm leading-relaxed mt-2 max-w-md">
+                  Sign up with just your name and email. No paperwork, no branch visits. Our streamlined onboarding gets you started instantly with zero friction.
+                </p>
+                <div class="flex items-center gap-3 mt-4">
+                  <div class="flex items-center gap-1.5 bg-[#192837]/5 rounded-full px-3 py-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span class="text-[#192837]/50 text-[10px]">No credit check</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-[#192837]/5 rounded-full px-3 py-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span class="text-[#192837]/50 text-[10px]">Free forever</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hiw-connector"></div>
+
+          <!-- Step 2 -->
+          <div class="hiw-step-card" data-hiw-step="2">
+            <div class="flex gap-5 items-start">
+              <div class="hiw-step-number">2</div>
+              <div class="pt-1">
+                <h3 class="text-[#192837] text-xl font-bold tracking-tight">Link your accounts securely</h3>
+                <p class="text-[#192837]/50 text-sm leading-relaxed mt-2 max-w-md">
+                  Connect your bank accounts, credit cards, and wallets with 256-bit SSL encryption. We never store your credentials — only read-only access for smart aggregation.
+                </p>
+                <div class="flex items-center gap-3 mt-4">
+                  <div class="flex items-center gap-1.5 bg-[#192837]/5 rounded-full px-3 py-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span class="text-[#192837]/50 text-[10px]">Bank-grade security</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-[#192837]/5 rounded-full px-3 py-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                    <span class="text-[#192837]/50 text-[10px]">Read-only access</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hiw-connector"></div>
+
+          <!-- Step 3 -->
+          <div class="hiw-step-card" data-hiw-step="3">
+            <div class="flex gap-5 items-start">
+              <div class="hiw-step-number">3</div>
+              <div class="pt-1">
+                <h3 class="text-[#192837] text-xl font-bold tracking-tight">Watch your finances optimize automatically</h3>
+                <p class="text-[#192837]/50 text-sm leading-relaxed mt-2 max-w-md">
+                  Our AI analyzes your spending patterns, suggests savings opportunities, and automatically optimizes your financial goals. Real-time insights, zero effort required.
+                </p>
+                <div class="flex items-center gap-3 mt-4">
+                  <div class="flex items-center gap-1.5 bg-[#192837]/5 rounded-full px-3 py-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+                    <span class="text-[#192837]/50 text-[10px]">AI-powered</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-[#192837]/5 rounded-full px-3 py-1.5">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span class="text-[#192837]/50 text-[10px]">Real-time updates</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- ========== SECURITY & COMPLIANCE SECTION ========== -->
+  <section class="security-section relative z-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-32 lg:pt-40 pb-20 lg:pb-28">
+
+      <!-- Section Header -->
+      <div class="security-heading text-center mb-16 lg:mb-20">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#7342E2]/15 mb-6">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.8">
+            <path d="M12 2L3 7V12C3 17.25 6.75 21.25 12 22C17.25 21.25 21 17.25 21 12V7L12 2Z"/>
+            <path d="M9 12L11 14L15 10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="font-heading text-[clamp(1.5rem,4vw,2.6rem)] leading-[1.1] tracking-tight text-[#192837]">
+          Security that never
+          <span class="inline-flex items-center gap-x-1.5">
+            sleeps
+            <!-- Eye/Watch SVG -->
+            <svg class="inline-block w-[1em] h-[1em] -mt-0.5" viewBox="0 0 24 24" fill="none">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#7342E2" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="3" stroke="#7342E2" stroke-width="1.5"/>
+            </svg>
+          </span>
+        </h2>
+        <p class="text-[clamp(0.85rem,2vw,1rem)] text-[#192837]/50 leading-relaxed mt-4 max-w-lg mx-auto">
+          Multi-layered protection working 24/7 behind the scenes. Your data and money are guarded by the same standards trusted by leading financial institutions.
+        </p>
+      </div>
+
+      <!-- Feature Grid: 2x2 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 mb-16 lg:mb-20">
+
+        <!-- Card 1: Biometric Login -->
+        <div class="security-card">
+          <div class="security-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 11V9a3 3 0 0 1 6 0v2"/>
+              <path d="M18 11a6 6 0 0 1-12 0"/>
+              <path d="M6 11a10 10 0 0 0 3.07 7.07"/>
+              <path d="M18 11a10 10 0 0 1-3.07 7.07"/>
+              <circle cx="12" cy="18" r="1" fill="#7342E2"/>
+              <path d="M21 12a9 9 0 0 0-2.64-6.36"/>
+              <path d="M3 12a9 9 0 0 1 2.64-6.36"/>
+            </svg>
+          </div>
+          <h3 class="text-[#192837] text-lg font-bold tracking-tight">Biometric Authentication</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">
+            Face ID and fingerprint scanning ensure only you can access your account. Military-grade biometric verification that can't be spoofed or replicated.
+          </p>
+          <div class="flex items-center gap-2 mt-4">
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">Face ID</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">Fingerprint</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Instant Card Freeze -->
+        <div class="security-card">
+          <div class="security-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="2" x2="12" y2="22"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+              <line x1="12" y1="2" x2="14" y2="4"/>
+              <line x1="12" y1="2" x2="10" y2="4"/>
+              <line x1="22" y1="12" x2="20" y2="10"/>
+              <line x1="22" y1="12" x2="20" y2="14"/>
+            </svg>
+          </div>
+          <h3 class="text-[#192837] text-lg font-bold tracking-tight">Instant Card Freeze</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">
+            Lost your card? Suspicious activity? Freeze it instantly with a single tap. Unfreeze just as quickly when you find it — no phone calls, no waiting.
+          </p>
+          <div class="flex items-center gap-2 mt-4">
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">One-tap freeze</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">Instant restore</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Real-time Fraud Alerts -->
+        <div class="security-card">
+          <div class="security-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              <path d="M12 2V1"/>
+              <circle cx="18" cy="4" r="3" fill="#7342E2" opacity="0.3" stroke="#7342E2"/>
+            </svg>
+          </div>
+          <h3 class="text-[#192837] text-lg font-bold tracking-tight">Real-time Fraud Alerts</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">
+            AI monitors every transaction in real-time. Unusual spending patterns trigger instant push notifications, SMS alerts, and automatic temporary holds.
+          </p>
+          <div class="flex items-center gap-2 mt-4">
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">AI monitoring</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">Auto-hold</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: 256-bit Encryption -->
+        <div class="security-card">
+          <div class="security-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              <circle cx="12" cy="16" r="1" fill="#7342E2"/>
+              <line x1="12" y1="17" x2="12" y2="19"/>
+            </svg>
+          </div>
+          <h3 class="text-[#192837] text-lg font-bold tracking-tight">256-bit AES Encryption</h3>
+          <p class="text-[#192837]/50 text-sm leading-relaxed mt-2">
+            Every byte of your data is encrypted end-to-end with the same standard used by banks and governments. Your information stays yours — always.
+          </p>
+          <div class="flex items-center gap-2 mt-4">
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">End-to-end</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#7342E2]/10 rounded-full px-2.5 py-1">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="text-[#7342E2] text-[9px] font-semibold">Zero-knowledge</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Compliance Badges -->
+      <div class="text-center">
+        <p class="text-[#192837]/30 text-xs font-medium uppercase tracking-widest mb-5">Certified & Compliant</p>
+        <div class="flex flex-wrap items-center justify-center gap-3" id="complianceBadges">
+          <div class="compliance-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><path d="M12 2L3 7V12C3 17.25 6.75 21.25 12 22C17.25 21.25 21 17.25 21 12V7L12 2Z"/></svg>
+            <span class="text-[#192837]/60 text-xs font-medium">SOC 2 Type II</span>
+          </div>
+          <div class="compliance-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+            <span class="text-[#192837]/60 text-xs font-medium">PCI DSS Level 1</span>
+          </div>
+          <div class="compliance-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span class="text-[#192837]/60 text-xs font-medium">GDPR Compliant</span>
+          </div>
+          <div class="compliance-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="text-[#192837]/60 text-xs font-medium">ISO 27001</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== CTA + TYPEWRITER SECTION ========== -->
+  <section class="cta-section relative z-10">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-28 lg:pt-36 pb-20 lg:pb-28 text-center relative z-10">
+
+      <!-- Label -->
+      <div class="cta-heading inline-flex items-center gap-2 bg-[#7342E2]/8 border border-[#7342E2]/12 rounded-full px-4 py-1.5 mb-8">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7342E2" stroke-width="2"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke-linejoin="round"/></svg>
+        <span class="text-[#7342E2] text-xs font-semibold tracking-wide">Ready to get started?</span>
+      </div>
+
+      <!-- Typewriter Headline -->
+      <div class="typewriter-wrapper font-heading text-[clamp(1.8rem,5.5vw,3.4rem)] leading-[1.15] tracking-tight text-[#192837] mb-6" id="typewriterContainer">
+        <span class="typewriter-text" id="twText"></span><span class="typewriter-cursor"></span>
+      </div>
+
+      <!-- Subtext -->
+      <p class="cta-subtext text-[clamp(0.9rem,2vw,1.05rem)] text-[#192837]/50 leading-relaxed max-w-lg mx-auto mb-10">
+        Join over 2 million users who already trust Wallet Pro to manage their money smarter, save faster, and grow their wealth effortlessly.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="cta-buttons flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a href="#" class="cta-btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download App
+        </a>
+        <a href="#" class="cta-btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Watch Demo
+        </a>
+      </div>
+
+      <!-- Trust Indicators -->
+      <div class="cta-trust flex flex-wrap items-center justify-center gap-6 lg:gap-10">
+        <!-- App Store -->
+        <div class="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-3.16.51 10 10 0 0 0-3.15 1.48A10 10 0 0 0 2 12c0 5.52 4.48 10 10 10a10 10 0 0 0 5.66-1.75 10 10 0 0 0 3.34-4.03"/><path d="M14.5 4.5s-1 1.5-2.5 1.5-2.5-1.5-2.5-1.5"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+          <div class="text-left">
+            <p class="text-[8px] text-[#192837]/40 font-medium leading-none">Download on the</p>
+            <p class="text-xs text-[#192837] font-bold leading-tight">App Store</p>
+          </div>
+        </div>
+        <div class="w-px h-6 bg-[#192837]/10"></div>
+        <!-- Google Play -->
+        <div class="flex items-center gap-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#192837" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <div class="text-left">
+            <p class="text-[8px] text-[#192837]/40 font-medium leading-none">Get it on</p>
+            <p class="text-xs text-[#192837] font-bold leading-tight">Google Play</p>
+          </div>
+        </div>
+        <div class="w-px h-6 bg-[#192837]/10"></div>
+        <!-- Rating -->
+        <div class="flex items-center gap-2">
+          <div class="flex items-center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" opacity="0.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="text-left">
+            <p class="text-xs text-[#192837] font-bold leading-tight">4.8 <span class="font-normal text-[#192837]/40">/ 5</span></p>
+            <p class="text-[8px] text-[#192837]/40 font-medium leading-none">120K+ reviews</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer relative z-10">
+    <!-- Ambient Effects -->
+    <div class="footer-aurora"></div>
+    <div class="footer-grid-bg"></div>
+    <!-- Giant Background Text -->
+    <div class="footer-giant-text" id="footerGiantText">WALLET</div>
+
+    <!-- Marquee Strip -->
+    <div class="relative z-10 border-y border-white/5 bg-[#192837]/70 backdrop-blur-md py-3.5 overflow-hidden -rotate-1 scale-105 mt-0">
+      <div class="footer-marquee-track text-[11px] md:text-xs font-bold tracking-[0.25em] text-white/25 uppercase">
+        <div class="flex items-center gap-x-10 px-5">
+          <span>Smart Spending</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Secure Savings</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>AI-Powered Insights</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Bank-Grade Encryption</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Real-Time Tracking</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Zero Hidden Fees</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Instant Transfers</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Financial Freedom</span><span class="text-[#7342E2]/50">&#9670;</span>
+        </div>
+        <div class="flex items-center gap-x-10 px-5">
+          <span>Smart Spending</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Secure Savings</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>AI-Powered Insights</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Bank-Grade Encryption</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Real-Time Tracking</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Zero Hidden Fees</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Instant Transfers</span><span class="text-[#7342E2]/50">&#9670;</span>
+          <span>Financial Freedom</span><span class="text-[#7342E2]/50">&#9670;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Footer Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-16 lg:pt-20 pb-10">
+
+      <!-- Top Row: Logo + Tagline -->
+      <div class="footer-reveal flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-14 lg:mb-20">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <svg width="32" height="32" viewBox="0 0 256 256" fill="none"><path d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z" fill="#7342E2"/></svg>
+            <span class="font-heading text-xl text-white font-bold tracking-tight">Wallet Pro</span>
+          </div>
+          <p class="text-white/35 text-sm leading-relaxed max-w-xs">
+            Your all-in-one finance hub. Spend smarter, save faster, and grow your wealth with AI-powered insights.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- App Store mini badge -->
+          <a href="#" class="flex items-center gap-2 bg-white/5 border border-white/7 rounded-xl px-4 py-2.5 hover:bg-white/8 hover:border-white/12 transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.6"><path d="M12 2a10 10 0 0 0-3.16.51 10 10 0 0 0-3.15 1.48A10 10 0 0 0 2 12c0 5.52 4.48 10 10 10a10 10 0 0 0 5.66-1.75"/><path d="M14.5 4.5s-1 1.5-2.5 1.5-2.5-1.5-2.5-1.5"/></svg>
+            <div>
+              <p class="text-[7px] text-white/35 font-medium leading-none">Download on the</p>
+              <p class="text-[11px] text-white/70 font-semibold leading-tight">App Store</p>
+            </div>
+          </a>
+          <!-- Google Play mini badge -->
+          <a href="#" class="flex items-center gap-2 bg-white/5 border border-white/7 rounded-xl px-4 py-2.5 hover:bg-white/8 hover:border-white/12 transition-all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.6"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <div>
+              <p class="text-[7px] text-white/35 font-medium leading-none">Get it on</p>
+              <p class="text-[11px] text-white/70 font-semibold leading-tight">Google Play</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Link Columns -->
+      <div class="footer-reveal grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-14 lg:mb-20">
+        <!-- Product -->
+        <div>
+          <p class="footer-col-title">Product</p>
+          <a href="#" class="footer-link">Features</a>
+          <a href="#" class="footer-link">Cards</a>
+          <a href="#" class="footer-link">Investments</a>
+          <a href="#" class="footer-link">Savings Goals</a>
+          <a href="#" class="footer-link">Analytics</a>
+        </div>
+        <!-- Company -->
+        <div>
+          <p class="footer-col-title">Company</p>
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#" class="footer-link">Careers</a>
+          <a href="#" class="footer-link">Press Kit</a>
+          <a href="#" class="footer-link">Blog</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+        <!-- Resources -->
+        <div>
+          <p class="footer-col-title">Resources</p>
+          <a href="#" class="footer-link">Help Center</a>
+          <a href="#" class="footer-link">API Docs</a>
+          <a href="#" class="footer-link">Community</a>
+          <a href="#" class="footer-link">Status Page</a>
+          <a href="#" class="footer-link">Changelog</a>
+        </div>
+        <!-- Legal -->
+        <div>
+          <p class="footer-col-title">Legal</p>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Cookie Policy</a>
+          <a href="#" class="footer-link">Security</a>
+          <a href="#" class="footer-link">Licenses</a>
+        </div>
+      </div>
+
+      <!-- Social + Back to Top -->
+      <div class="footer-reveal flex flex-col sm:flex-row items-center justify-between gap-5 pt-8 border-t border-white/5">
+        <!-- Social Icons -->
+        <div class="flex items-center gap-2.5">
+          <!-- Twitter/X -->
+          <a href="#" class="footer-social-pill" aria-label="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" class="footer-social-pill" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="footer-social-pill" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <!-- GitHub -->
+          <a href="#" class="footer-social-pill" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="footer-social-pill" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+
+        <!-- Right: Copyright + Back to Top -->
+        <div class="flex items-center gap-5">
+          <p class="text-white/20 text-xs">&copy; 2025 Wallet Pro. All rights reserved.</p>
+          <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            Back to top
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========== ANIME.JS ANIMATIONS ========== -->
+  <script>
+    // Loader + Hero Animation Sequence
+    const pageLoader = document.getElementById('pageLoader');
+    const bgVideo = document.querySelector('video');
+    let videoReady = false;
+    let minTimePassed = false;
+    let dismissed = false;
+
+    // Minimum display time for loader (1.8s matches the bar animation)
+    setTimeout(() => { minTimePassed = true; tryDismiss(); }, 1800);
+
+    // Check if video can play
+    if (bgVideo) {
+      bgVideo.addEventListener('canplaythrough', () => { videoReady = true; tryDismiss(); }, { once: true });
+      // Fallback: if video takes too long, proceed anyway after 4s
+      setTimeout(() => { videoReady = true; tryDismiss(); }, 4000);
+    } else {
+      videoReady = true;
+    }
+
+    function tryDismiss() {
+      if (dismissed || !videoReady || !minTimePassed) return;
+      dismissed = true;
+
+      // Animate loader out
+      anime({
+        targets: pageLoader,
+        opacity: [1, 0],
+        duration: 500,
+        easing: 'easeInQuad',
+        complete: () => {
+          pageLoader.style.display = 'none';
+          // Trigger hero animations after loader is gone
+          runHeroAnimations();
+        }
+      });
+    }
+
+    // A. Page Load Hero Sequence
+    function runHeroAnimations() {
+      anime.timeline({
+        easing: 'cubicBezier(0.22, 1, 0.36, 1)'
+      })
+      .add({
+        targets: ['.hero-animate-in'],
+        opacity: [0, 1],
+        translateY: [28, 0],
+        delay: anime.stagger(150),
+        duration: 600
+      })
+      .add({
+        targets: '.phone-mockup',
+        opacity: [0, 1],
+        translateY: [40, 0],
+        duration: 800
+      }, '-=450');
+    }
+
+    // B. Off-Canvas Menu State Machine
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const menuBackdrop = document.getElementById('menuBackdrop');
+    const menuSheet = document.getElementById('menuSheet');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+    let menuOpen = false;
+
+    function openMenu() {
+      if (menuOpen) return;
+      menuOpen = true;
+
+      menuBackdrop.classList.remove('pointer-events-none');
+
+      // Backdrop fade in
+      anime({
+        targets: menuBackdrop,
+        opacity: [0, 1],
+        duration: 300,
+        easing: 'easeOutQuad'
+      });
+
+      // Sheet slide in
+      anime({
+        targets: menuSheet,
+        translateX: ['100%', '0%'],
+        duration: 450,
+        easing: 'cubicBezier(0.22, 1, 0.36, 1)'
+      });
+
+      // Drawer links stagger
+      anime({
+        targets: '.drawer-link',
+        translateX: [24, 0],
+        opacity: [0, 1],
+        delay: anime.stagger(70, { start: 180 }),
+        duration: 400,
+        easing: 'cubicBezier(0.22, 1, 0.36, 1)'
+      });
+    }
+
+    function closeMenu() {
+      if (!menuOpen) return;
+      menuOpen = false;
+
+      // Backdrop fade out
+      anime({
+        targets: menuBackdrop,
+        opacity: [1, 0],
+        duration: 300,
+        easing: 'easeInQuad',
+        complete: () => {
+          menuBackdrop.classList.add('pointer-events-none');
+        }
+      });
+
+      // Sheet slide out
+      anime({
+        targets: menuSheet,
+        translateX: ['0%', '100%'],
+        duration: 350,
+        easing: 'cubicBezier(0.55, 0, 1, 0.45)'
+      });
+
+      // Reset drawer link styles
+      drawerLinks.forEach(link => {
+        link.style.opacity = '0';
+        link.style.transform = 'translateX(24px)';
+      });
+    }
+
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuBackdrop.addEventListener('click', closeMenu);
+
+    // C. Testimonial Carousel
+    (function() {
+      const track = document.getElementById('testimonialTrack');
+      const slides = track.querySelectorAll('.testimonial-slide');
+      const prevBtn = document.getElementById('carouselPrev');
+      const nextBtn = document.getElementById('carouselNext');
+      const dotsContainer = document.getElementById('carouselDots');
+      const totalSlides = slides.length;
+      let currentSlide = 0;
+      let autoTimer = null;
+
+      function getVisibleCount() {
+        return window.innerWidth >= 1024 ? 2 : 1;
+      }
+
+      function getMaxIndex() {
+        return Math.max(0, totalSlides - getVisibleCount());
+      }
+
+      // Build dots
+      function buildDots() {
+        dotsContainer.innerHTML = '';
+        const maxIdx = getMaxIndex();
+        for (let i = 0; i <= maxIdx; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'carousel-dot' + (i === currentSlide ? ' active' : '');
+          dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          dot.addEventListener('click', () => goTo(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function updateDots() {
+        const dots = dotsContainer.querySelectorAll('.carousel-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      }
+
+      function goTo(index) {
+        const maxIdx = getMaxIndex();
+        currentSlide = Math.max(0, Math.min(index, maxIdx));
+        const pct = currentSlide * (100 / getVisibleCount());
+        track.style.transform = 'translateX(-' + pct + '%)';
+        updateDots();
+        resetAuto();
+      }
+
+      function next() {
+        if (currentSlide >= getMaxIndex()) {
+          goTo(0);
+        } else {
+          goTo(currentSlide + 1);
+        }
+      }
+
+      function prev() {
+        if (currentSlide <= 0) {
+          goTo(getMaxIndex());
+        } else {
+          goTo(currentSlide - 1);
+        }
+      }
+
+      function resetAuto() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(next, 4000);
+      }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+      window.addEventListener('resize', () => { buildDots(); goTo(Math.min(currentSlide, getMaxIndex())); });
+
+      buildDots();
+      autoTimer = setInterval(next, 4000);
+
+      // Scroll-triggered entrance animation
+      const sectionHeading = document.querySelector('.testimonial-section-heading');
+      if (sectionHeading) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              anime({
+                targets: '.testimonial-section-heading',
+                opacity: [0, 1],
+                translateY: [28, 0],
+                duration: 700,
+                easing: 'cubicBezier(0.22, 1, 0.36, 1)'
+              });
+              anime({
+                targets: '.testimonial-slide .testimonial-card',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                delay: anime.stagger(100, { start: 200 }),
+                duration: 600,
+                easing: 'cubicBezier(0.22, 1, 0.36, 1)'
+              });
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.15 });
+        observer.observe(sectionHeading);
+      }
+    })();
+
+    // D. How It Works — Scroll-Driven Animations
+    (function() {
+      const phone = document.querySelector('.hiw-phone');
+      const screens = [
+        document.getElementById('hiwScreen1'),
+        document.getElementById('hiwScreen2'),
+        document.getElementById('hiwScreen3')
+      ];
+      const stepCards = document.querySelectorAll('.hiw-step-card[data-hiw-step]');
+      const sectionHeader = document.querySelector('#howItWorks .hiw-step-card');
+      let currentStep = 0;
+
+      // Activate phone when section comes into view
+      if (phone) {
+        const phoneObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              phone.classList.add('is-active');
+            }
+          });
+        }, { threshold: 0.2 });
+        phoneObserver.observe(phone);
+      }
+
+      // Animate section header
+      if (sectionHeader && !sectionHeader.dataset.hiwStep) {
+        const headerObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              sectionHeader.classList.add('is-visible');
+              headerObserver.disconnect();
+            }
+          });
+        }, { threshold: 0.2 });
+        headerObserver.observe(sectionHeader);
+      }
+
+      // Step cards: fade in + switch phone screen
+      stepCards.forEach(card => {
+        const step = parseInt(card.dataset.hiwStep);
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              card.classList.add('is-visible');
+              if (step !== currentStep && step >= 1 && step <= 3) {
+                currentStep = step;
+                screens.forEach((s, i) => {
+                  if (s) s.classList.toggle('is-visible', i === step - 1);
+                });
+              }
+            }
+          });
+        }, { threshold: 0.45 });
+        observer.observe(card);
+      });
+    })();
+
+    // E. Security Section — Scroll-Triggered Animations
+    (function() {
+      const heading = document.querySelector('.security-heading');
+      const cards = document.querySelectorAll('.security-card');
+      const badges = document.querySelectorAll('.compliance-badge');
+
+      // Animate heading
+      if (heading) {
+        const hObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              anime({
+                targets: heading,
+                opacity: [0, 1],
+                translateY: [28, 0],
+                duration: 700,
+                easing: 'easeOutCubic'
+              });
+              hObs.disconnect();
+            }
+          });
+        }, { threshold: 0.2 });
+        hObs.observe(heading);
+      }
+
+      // Stagger cards
+      if (cards.length) {
+        const cObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              anime({
+                targets: Array.from(cards),
+                opacity: [0, 1],
+                translateY: [32, 0],
+                delay: anime.stagger(120, { start: 100 }),
+                duration: 650,
+                easing: 'easeOutCubic'
+              });
+              cObs.disconnect();
+            }
+          });
+        }, { threshold: 0.1 });
+        cObs.observe(cards[0]);
+      }
+
+      // Stagger badges
+      if (badges.length) {
+        const bObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              anime({
+                targets: Array.from(badges),
+                opacity: [0, 1],
+                translateY: [16, 0],
+                delay: anime.stagger(90, { start: 50 }),
+                duration: 550,
+                easing: 'easeOutCubic'
+              });
+              bObs.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        bObs.observe(badges[0]);
+      }
+    })();
+
+    // F. CTA Section — Typewriter Effect + Scroll Animations
+    (function() {
+      const textEl = document.getElementById('twText');
+      const wrapper = document.getElementById('typewriterContainer');
+      const heading = document.querySelector('.cta-heading');
+      const subtext = document.querySelector('.cta-subtext');
+      const buttons = document.querySelector('.cta-buttons');
+      const trust = document.querySelector('.cta-trust');
+
+      const phrases = [
+        { words: [
+          { text: 'Start', accent: false },
+          { text: 'building', accent: false },
+          { text: 'your', accent: false },
+          { text: 'wealth', accent: true },
+          { text: 'today.', accent: false }
+        ]},
+        { words: [
+          { text: 'Take', accent: false },
+          { text: 'control', accent: true },
+          { text: 'of', accent: false },
+          { text: 'your', accent: false },
+          { text: 'finances.', accent: false }
+        ]},
+        { words: [
+          { text: 'Your', accent: false },
+          { text: 'money,', accent: false },
+          { text: 'your', accent: false },
+          { text: 'future.', accent: true }
+        ]}
+      ];
+
+      let phraseIdx = 0;
+      let started = false;
+
+      // Build full text string and accent ranges for a phrase
+      function getPhraseInfo(phrase) {
+        let fullText = '';
+        const accents = [];
+        phrase.words.forEach((w, wi) => {
+          if (wi > 0) fullText += ' ';
+          const start = fullText.length;
+          fullText += w.text;
+          if (w.accent) accents.push({ start, end: fullText.length });
+        });
+        return { fullText, accents };
+      }
+
+      // Render text up to charIndex with accent coloring
+      function renderText(fullText, accents, charIndex) {
+        textEl.innerHTML = '';
+        let i = 0;
+        while (i < charIndex && i < fullText.length) {
+          // Check if this char is in an accent range
+          const accent = accents.find(a => i >= a.start && i < a.end);
+          if (accent) {
+            const end = Math.min(accent.end, charIndex);
+            const span = document.createElement('span');
+            span.style.color = '#7342E2';
+            span.textContent = fullText.slice(i, end);
+            textEl.appendChild(span);
+            i = end;
+          } else {
+            // Find next accent start or end of text
+            let nextAccent = fullText.length;
+            accents.forEach(a => { if (a.start > i && a.start < nextAccent) nextAccent = a.start; });
+            const end = Math.min(nextAccent, charIndex);
+            textEl.appendChild(document.createTextNode(fullText.slice(i, end)));
+            i = end;
+          }
+        }
+      }
+
+      function typePhrase(phrase, callback) {
+        const info = getPhraseInfo(phrase);
+        let charIdx = 0;
+        const total = info.fullText.length;
+        function typeNext() {
+          charIdx++;
+          renderText(info.fullText, info.accents, charIdx);
+          if (charIdx < total) {
+            setTimeout(typeNext, 50 + Math.random() * 30);
+          } else {
+            setTimeout(callback, 2400);
+          }
+        }
+        setTimeout(typeNext, 50);
+      }
+
+      function erasePhrase(phrase, callback) {
+        const info = getPhraseInfo(phrase);
+        let charIdx = info.fullText.length;
+        function eraseNext() {
+          charIdx--;
+          renderText(info.fullText, info.accents, charIdx);
+          if (charIdx > 0) {
+            setTimeout(eraseNext, 25);
+          } else {
+            textEl.innerHTML = '';
+            setTimeout(callback, 400);
+          }
+        }
+        setTimeout(eraseNext, 25);
+      }
+
+      function cycle() {
+        const phrase = phrases[phraseIdx];
+        typePhrase(phrase, () => {
+          erasePhrase(phrase, () => {
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            cycle();
+          });
+        });
+      }
+
+      // Scroll-triggered entrance
+      if (wrapper) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !started) {
+              started = true;
+              if (heading) {
+                anime({ targets: heading, opacity: [0,1], translateY: [28,0], duration: 600, easing: 'easeOutCubic' });
+              }
+              setTimeout(() => {
+                anime({ targets: wrapper, opacity: [0,1], translateY: [20,0], duration: 600, easing: 'easeOutCubic',
+                  complete: () => { cycle(); }
+                });
+              }, 200);
+              if (subtext) {
+                setTimeout(() => {
+                  anime({ targets: subtext, opacity: [0,1], translateY: [20,0], duration: 600, easing: 'easeOutCubic' });
+                }, 600);
+              }
+              if (buttons) {
+                setTimeout(() => {
+                  anime({ targets: buttons, opacity: [0,1], translateY: [20,0], duration: 600, easing: 'easeOutCubic' });
+                }, 800);
+              }
+              if (trust) {
+                setTimeout(() => {
+                  anime({ targets: trust, opacity: [0,1], translateY: [16,0], duration: 600, easing: 'easeOutCubic' });
+                }, 1000);
+              }
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.1 });
+        obs.observe(wrapper);
+      }
+    })();
+
+    // G. Footer — Scroll Reveal + Giant Text Parallax
+    (function() {
+      const reveals = document.querySelectorAll('.footer-reveal');
+      const giantText = document.getElementById('footerGiantText');
+
+      // Staggered reveal of footer sections
+      if (reveals.length) {
+        const fObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              anime({
+                targets: Array.from(reveals),
+                opacity: [0, 1],
+                translateY: [32, 0],
+                delay: anime.stagger(150, { start: 100 }),
+                duration: 700,
+                easing: 'easeOutCubic'
+              });
+              fObs.disconnect();
+            }
+          });
+        }, { threshold: 0.08 });
+        fObs.observe(reveals[0]);
+      }
+
+      // Giant text parallax on scroll
+      if (giantText) {
+        giantText.style.opacity = '0';
+        giantText.style.transform = 'translateX(-50%) translateY(10vh) scale(0.8)';
+        giantText.style.transition = 'opacity 1s ease, transform 1s ease';
+
+        const gObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              giantText.style.opacity = '1';
+              giantText.style.transform = 'translateX(-50%) translateY(0) scale(1)';
+              gObs.disconnect();
+            }
+          });
+        }, { threshold: 0.05 });
+        gObs.observe(giantText.closest('.site-footer'));
+      }
+    })();
+  </script>
+</body>
+</html>
